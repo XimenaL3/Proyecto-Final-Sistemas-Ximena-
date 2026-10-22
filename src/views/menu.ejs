@@ -1,0 +1,113 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title><%= titulo %> | Guardería Conejitos</title>
+    <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body class="dashboard-page">
+
+    <div class="dashboard-layout">
+
+        <aside class="sidebar">
+            <div class="sidebar-brand">
+                <img src="/img/logo.png" alt="Logo de Conejitos">
+                <p>Sistema de gestión</p>
+            </div>
+
+            <nav class="sidebar-nav">
+                <a href="/menu" class="nav-link active">
+                    <span>🏠</span> Inicio
+                </a>
+                <a href="/administracion" class="nav-link">
+                    <span>👧</span> Administración
+                </a>
+                <a href="/recepcion" class="nav-link">
+                    <span>📋</span> Recepción
+                </a>
+                <a href="/enfermeria" class="nav-link">
+                    <span>💚</span> Enfermería
+                </a>
+                <a href="/cuartos" class="nav-link">
+                    <span>🧸</span> Cuartos
+                </a>
+            </nav>
+
+            <a href="/" class="logout-link">← Volver al inicio</a>
+        </aside>
+
+        <main class="dashboard-content">
+
+            <header class="dashboard-header">
+                <div>
+                    <p class="eyebrow">GUARDERÍA CONEJITOS</p>
+                    <h1>¡Hola, bienvenido! 🐰</h1>
+                    <p>Un lugar seguro para crecer felices.</p>
+                </div>
+                <div class="welcome-badge">💗 Mi guardería</div>
+            </header>
+
+            <section class="welcome-banner">
+                <div>
+                    <h2>¿Qué deseas hacer hoy?</h2>
+                    <p>Selecciona el área que necesitas consultar.</p>
+                </div>
+                <span class="banner-decoration">🥕</span>
+            </section>
+
+            <section class="module-grid">
+
+                <a href="/administracion"
+                   class="module-card card-yellow">
+                    <div class="module-icon">👧</div>
+                    <div>
+                        <h2>Administración</h2>
+                        <p>Menores, tutores y grupos.</p>
+                        <span class="module-action">Entrar al módulo →</span>
+                    </div>
+                </a>
+
+                <a href="/recepcion"
+                   class="module-card card-pink">
+                    <div class="module-icon">📋</div>
+                    <div>
+                        <h2>Recepción</h2>
+                        <p>Entradas, salidas y observaciones.</p>
+                        <span class="module-action">Entrar al módulo →</span>
+                    </div>
+                </a>
+
+                <a href="/enfermeria"
+                   class="module-card card-green">
+                    <div class="module-icon">💚</div>
+                    <div>
+                        <h2>Enfermería</h2>
+                        <p>Salud, cuidados y seguimiento.</p>
+                        <span class="module-action">Entrar al módulo →</span>
+                    </div>
+                </a>
+
+                <a href="/cuartos"
+                   class="module-card card-purple">
+                    <div class="module-icon">🧸</div>
+                    <div>
+                        <h2>Cuartos o salas</h2>
+                        <p>Grupos, actividades y alimentación.</p>
+                        <span class="module-action">Entrar al módulo →</span>
+                    </div>
+                </a>
+
+            </section>
+
+            <footer class="dashboard-footer">
+                <span>🐰 Guardería Conejitos</span>
+                <span>Un lugar para crecer felices 💕</span>
+            </footer>
+
+        </main>
+    </div>
+
+</body>
+</html>

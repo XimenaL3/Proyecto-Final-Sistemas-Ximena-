@@ -1,0 +1,214 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title><%= titulo %> | Guardería Conejitos</title>
+    <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body class="dashboard-page">
+
+    <div class="dashboard-layout">
+
+        <aside class="sidebar">
+            <div class="sidebar-brand">
+                <img src="/img/logo.png" alt="Logo de Conejitos">
+                <p>Sistema de gestión</p>
+            </div>
+
+            <nav class="sidebar-nav">
+                <a href="/menu" class="nav-link">
+                    <span>🏠</span> Inicio
+                </a>
+                <a href="/administracion"
+                   class="nav-link <%= titulo === 'Administración' ? 'active' : '' %>">
+                    <span>👧</span> Administración
+                </a>
+                <a href="/recepcion"
+                   class="nav-link <%= titulo === 'Recepción' ? 'active' : '' %>">
+                    <span>📋</span> Recepción
+                </a>
+                <a href="/enfermeria"
+                   class="nav-link <%= titulo === 'Enfermería' ? 'active' : '' %>">
+                    <span>💚</span> Enfermería
+                </a>
+                <a href="/cuartos"
+                   class="nav-link <%= titulo === 'Cuartos' ? 'active' : '' %>">
+                    <span>🧸</span> Cuartos
+                </a>
+            </nav>
+
+            <a href="/menu" class="logout-link">← Menú principal</a>
+        </aside>
+
+        <main class="dashboard-content">
+
+            <header class="dashboard-header">
+                <div>
+                    <p class="eyebrow">GUARDERÍA CONEJITOS</p>
+                    <h1>
+                        <% if (titulo === 'Administración') { %>
+                            👧 Administración
+                        <% } else if (titulo === 'Recepción') { %>
+                            📋 Recepción
+                        <% } else if (titulo === 'Enfermería') { %>
+                            💚 Enfermería
+                        <% } else { %>
+                            🧸 Cuartos o salas
+                        <% } %>
+                    </h1>
+                    <p>Gestiona la información de nuestra guardería.</p>
+                </div>
+            </header>
+
+            <% if (titulo === 'Administración') { %>
+
+                <section class="welcome-banner">
+                    <div>
+                        <h2>¡Organicemos todo! 🌈</h2>
+                        <p>Administra la información de los menores y sus tutores.</p>
+                    </div>
+                    <span class="banner-decoration">🐰</span>
+                </section>
+
+                <h2 class="section-heading">¿Qué deseas hacer?</h2>
+
+                <section class="module-grid">
+
+                    <a href="/administracion/menores/nuevo"
+                       class="module-card card-yellow">
+                        <div class="module-icon">👶</div>
+                        <div>
+                            <h2>Registrar menor</h2>
+                            <p>Prepara el registro con los datos del niño o la niña.</p>
+                            <span class="module-action">Abrir formulario →</span>
+                        </div>
+                    </a>
+
+                    <a href="/administracion/tutores/nuevo"
+                       class="module-card card-pink">
+                        <div class="module-icon">👨‍👩‍👧</div>
+                        <div>
+                            <h2>Registrar tutor</h2>
+                            <p>Prepara los datos de contacto de sus responsables.</p>
+                            <span class="module-action">Abrir formulario →</span>
+                        </div>
+                    </a>
+
+                    
+                    <a href="/administracion/menores"
+                         class="module-card card-green">
+                         <div class="module-icon">📋</div>
+                         <div>
+                             <h2>Listado de menores</h2>
+                             <p>Consulta los niños inscritos y los datos de sus tutores.</p>
+                             <span class="module-action">Ver listado →</span>
+                         </div>
+                    </a>
+
+
+                </section>
+
+            <% } else if (titulo === 'Recepción') { %>
+
+                <section class="welcome-banner">
+                    <div>
+                        <h2>¡Bienvenida a recepción! 🌷</h2>
+                        <p>Esta área permitirá llevar el control de las entradas y salidas.</p>
+                    </div>
+                    <span class="banner-decoration">📋</span>
+                </section>
+
+                <section class="module-grid">
+                    <article class="module-card card-pink">
+                        <div class="module-icon">🚪</div>
+                        <div>
+                            <h2>Entradas y salidas</h2>
+                            <p>Preparación de registros de asistencia y entrega.</p>
+                            <span class="module-action">Pendiente de desarrollo</span>
+                        </div>
+                    </article>
+
+                    <article class="module-card card-yellow">
+                        <div class="module-icon">📝</div>
+                        <div>
+                            <h2>Observaciones</h2>
+                            <p>Registro previsto de incidencias y materiales faltantes.</p>
+                            <span class="module-action">Pendiente de desarrollo</span>
+                        </div>
+                    </article>
+                </section>
+
+            <% } else if (titulo === 'Enfermería') { %>
+
+                <section class="welcome-banner">
+                    <div>
+                        <h2>¡Cuidemos su bienestar! 💚</h2>
+                        <p>Esta área estará dedicada al seguimiento de la salud infantil.</p>
+                    </div>
+                    <span class="banner-decoration">🩺</span>
+                </section>
+
+                <section class="module-grid">
+                    <article class="module-card card-green">
+                        <div class="module-icon">🩺</div>
+                        <div>
+                            <h2>Registros médicos</h2>
+                            <p>Preparación para registrar síntomas, accidentes y observaciones.</p>
+                            <span class="module-action">Pendiente de desarrollo</span>
+                        </div>
+                    </article>
+
+                    <article class="module-card card-purple">
+                        <div class="module-icon">💊</div>
+                        <div>
+                            <h2>Medicamentos y crecimiento</h2>
+                            <p>Seguimiento previsto de medicamentos, peso y estatura.</p>
+                            <span class="module-action">Pendiente de desarrollo</span>
+                        </div>
+                    </article>
+                </section>
+
+            <% } else { %>
+
+                <section class="welcome-banner">
+                    <div>
+                        <h2>¡Un día lleno de aprendizajes! 🧸</h2>
+                        <p>Esta área ayudará a organizar las actividades de los grupos.</p>
+                    </div>
+                    <span class="banner-decoration">🌈</span>
+                </section>
+
+                <section class="module-grid">
+                    <article class="module-card card-purple">
+                        <div class="module-icon">🧸</div>
+                        <div>
+                            <h2>Grupos y actividades</h2>
+                            <p>Preparación para organizar grupos y actividades diarias.</p>
+                            <span class="module-action">Pendiente de desarrollo</span>
+                        </div>
+                    </article>
+
+                    <article class="module-card card-green">
+                        <div class="module-icon">🍎</div>
+                        <div>
+                            <h2>Alimentación</h2>
+                            <p>Preparación para registrar alimentos y observaciones.</p>
+                            <span class="module-action">Pendiente de desarrollo</span>
+                        </div>
+                    </article>
+                </section>
+
+            <% } %>
+
+            <footer class="dashboard-footer">
+                <span>🐰 Guardería Conejitos</span>
+                <span>Un lugar para crecer felices 💕</span>
+            </footer>
+
+        </main>
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,57 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Iniciar sesión | Guardería Conejitos</title>
+    <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body class="login-page">
+
+    <main class="login-container">
+
+        <section class="brand-panel">
+            <img src="/img/logo.png"
+                 alt="Logo de Guardería Conejitos"
+                 class="logo">
+
+            <h1>¡Un lugar para crecer felices!</h1>
+            <p>Bienvenido al sistema de gestión de la guardería.</p>
+        </section>
+
+        <section class="login-card">
+            <h2>¡Bienvenido!</h2>
+            <p class="subtitle">Inicia sesión para continuar</p>
+
+            <form action="/login" method="POST">
+                <label for="usuario">Usuario</label>
+                <input
+                    type="text"
+                    id="usuario"
+                    name="usuario"
+                    placeholder="Ingresa tu usuario"
+                    required
+                >
+
+                <label for="contrasena">Contraseña</label>
+                <input
+                    type="password"
+                    id="contrasena"
+                    name="contrasena"
+                    placeholder="Ingresa tu contraseña"
+                    required
+                >
+
+                <button type="submit">Iniciar sesión</button>
+            </form>
+
+            <p class="login-note">
+                Guardería Conejitos · Sistema de gestión
+            </p>
+        </section>
+
+    </main>
+
+</body>
+</html>

@@ -1,0 +1,148 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title><%= titulo %> | Guardería Conejitos</title>
+    <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body class="dashboard-page">
+
+<div class="dashboard-layout">
+
+    <aside class="sidebar">
+        <div class="sidebar-brand">
+            <img src="/img/logo.png" alt="Logo de Conejitos">
+            <p>Sistema de gestión</p>
+        </div>
+
+        <nav class="sidebar-nav">
+            <a href="/menu" class="nav-link">🏠 Inicio</a>
+            <a href="/administracion" class="nav-link active">
+                👧 Administración
+            </a>
+            <a href="/recepcion" class="nav-link">📋 Recepción</a>
+            <a href="/enfermeria" class="nav-link">💚 Enfermería</a>
+            <a href="/cuartos" class="nav-link">🧸 Cuartos</a>
+        </nav>
+
+        <a href="/administracion" class="logout-link">
+            ← Volver a Administración
+        </a>
+    </aside>
+
+    <main class="dashboard-content">
+
+        <header class="dashboard-header">
+            <div>
+                <p class="eyebrow">MÓDULO DE ADMINISTRACIÓN</p>
+                <h1>Listado de menores 👧</h1>
+                <p>Consulta la información de los niños de la guardería.</p>
+            </div>
+
+            <a href="/administracion/menores/nuevo"
+               class="button-primary">
+                + Registrar menor
+            </a>
+        </header>
+
+        <section class="welcome-banner">
+            <div>
+                <h2>Todos nuestros pequeños en un solo lugar 💗</h2>
+                <p>Consulta sus datos generales y la información de sus tutores.</p>
+            </div>
+            <span class="banner-decoration">🐰</span>
+        </section>
+
+        <section class="form-card">
+
+            <div class="list-header">
+                <div>
+                    <h2>Directorio de menores</h2>
+                    <p>Busca y consulta los registros de la guardería.</p>
+                </div>
+                <span class="list-badge">📋 Registro general</span>
+            </div>
+
+            <div class="search-toolbar">
+                <div class="field search-field">
+                    <label for="buscarMenor">Buscar menor</label>
+                    <input
+                        type="search"
+                        id="buscarMenor"
+                        placeholder="Escribe un nombre o apellido..."
+                    >
+                </div>
+
+                <div class="field">
+                    <label for="filtrarGrupo">Grupo o sala</label>
+                    <select id="filtrarGrupo">
+                        <option value="">Todos los grupos</option>
+                        <option value="Sala 1">Sala 1</option>
+                        <option value="Sala 2">Sala 2</option>
+                        <option value="Sala 3">Sala 3</option>
+                    </select>
+                </div>
+
+                <div class="field">
+                    <label for="filtrarEstado">Estado</label>
+                    <select id="filtrarEstado">
+                        <option value="">Todos</option>
+                        <option value="Activo">Activo</option>
+                        <option value="Baja">Baja</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="table-container">
+                <table class="children-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Nombre del menor</th>
+                            <th>Edad</th>
+                            <th>Grupo</th>
+                            <th>Tutores</th>
+                            <th>Estado</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="tablaMenores">
+                        <tr>
+                            <td colspan="7" class="empty-table">
+                                <span>🐰</span>
+                                <strong>Aún no hay menores registrados</strong>
+                                <p>
+                                    Cuando conectemos el formulario con la
+                                    base de datos, los registros aparecerán aquí.
+                                </p>
+                                <a href="/administracion/menores/nuevo"
+                                   class="button-primary">
+                                    Registrar primer menor
+                                </a>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <p class="form-note">
+                Esta pantalla es una interfaz preliminar.
+                Los datos, tutores relacionados y filtros se conectarán
+                a la base de datos en la siguiente etapa.
+            </p>
+
+        </section>
+
+        <footer class="dashboard-footer">
+            <span>🐰 Guardería Conejitos</span>
+            <span>Un lugar para crecer felices 💕</span>
+        </footer>
+
+    </main>
+</div>
+
+</body>
+</html>

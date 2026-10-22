@@ -1,0 +1,161 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title><%= titulo %> | Guardería Conejitos</title>
+    <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body class="dashboard-page">
+
+    <div class="dashboard-layout">
+
+        <aside class="sidebar">
+            <div class="sidebar-brand">
+                <img src="/img/logo.png" alt="Logo de Conejitos">
+                <p>Sistema de gestión</p>
+            </div>
+
+            <nav class="sidebar-nav">
+                <a href="/menu" class="nav-link">🏠 Inicio</a>
+                <a href="/administracion" class="nav-link active">
+                    👧 Administración
+                </a>
+                <a href="/recepcion" class="nav-link">📋 Recepción</a>
+                <a href="/enfermeria" class="nav-link">💚 Enfermería</a>
+                <a href="/cuartos" class="nav-link">🧸 Cuartos</a>
+            </nav>
+
+            <a href="/administracion" class="logout-link">
+                ← Volver a Administración
+            </a>
+        </aside>
+
+        <main class="dashboard-content">
+
+            <header class="dashboard-header">
+                <div>
+                    <p class="eyebrow">MÓDULO DE ADMINISTRACIÓN</p>
+                    <h1>Registro de menores 👶</h1>
+                    <p>Completa la información del niño o la niña.</p>
+                </div>
+            </header>
+
+            <section class="welcome-banner">
+                <div>
+                    <h2>¡Cada pequeño es especial! 💗</h2>
+                    <p>Organiza sus datos para facilitar su atención en la guardería.</p>
+                </div>
+                <span class="banner-decoration">🐰</span>
+            </section>
+
+            <section class="form-card">
+                <div class="form-heading">
+                    <span class="form-heading-icon">🧸</span>
+                    <div>
+                        <h2>Datos del menor</h2>
+                        <p>Los campos marcados con * son obligatorios.</p>
+                    </div>
+                </div>
+
+                <form action="#" method="post" id="formMenor">
+
+                    <div class="form-grid">
+
+                        <div class="field">
+                            <label for="nombre">Nombre(s) *</label>
+                            <input
+                                type="text"
+                                id="nombre"
+                                name="nombre"
+                                placeholder="Nombre del menor"
+                                required
+                            >
+                        </div>
+
+                        <div class="field">
+                            <label for="apellidos">Apellidos *</label>
+                            <input
+                                type="text"
+                                id="apellidos"
+                                name="apellidos"
+                                placeholder="Apellidos del menor"
+                                required
+                            >
+                        </div>
+
+                        <div class="field">
+                            <label for="fechaNacimiento">Fecha de nacimiento *</label>
+                            <input
+                                type="date"
+                                id="fechaNacimiento"
+                                name="fechaNacimiento"
+                                required
+                            >
+                        </div>
+
+                        
+                        <div class="field">
+                            <label for="sexo">Sexo *</label>
+                             <select id="sexo" name="sexo" required>
+                                 <option value="">Seleccionar sexo</option>
+                                 <option value="Masculino">Masculino</option>
+                                 <option value="Femenino">Femenino</option>
+                            </select>
+                        </div>
+
+
+                        <div class="field">
+                            <label for="grupo">Grupo o sala</label>
+                            <select id="grupo" name="grupo">
+                                <option value="">Seleccionar grupo</option>
+                                <option value="Sala 1">Sala 1</option>
+                                <option value="Sala 2">Sala 2</option>
+                                <option value="Sala 3">Sala 3</option>
+                            </select>
+                        </div>
+
+                        <div class="field">
+                            <label for="estado">Estado del registro *</label>
+                            <select id="estado" name="estado" required>
+                                <option value="Activo">Activo</option>
+                                <option value="Baja">Baja</option>
+                            </select>
+                        </div>
+
+                        <div class="field field-full">
+                            <label for="observaciones">Observaciones</label>
+                            <textarea
+                                id="observaciones"
+                                name="observaciones"
+                                rows="4"
+                                placeholder="Información adicional importante..."
+                            ></textarea>
+                        </div>
+
+                    </div>
+
+                    <div class="form-actions">
+                        <a href="/administracion" class="button-secondary">
+                            Cancelar
+                        </a>
+
+                        <button type="submit" class="button-primary">
+                            Guardar registro
+                        </button>
+                    </div>
+
+                    <p class="form-note">
+                        Esta pantalla es una interfaz preliminar.
+                        Todavía no guarda información en la base de datos.
+                    </p>
+
+                </form>
+            </section>
+
+        </main>
+    </div>
+
+</body>
+</html>
