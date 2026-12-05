@@ -1,0 +1,288 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= titulo %> | Guardería Conejitos</title>
+    <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body class="avisos-page">
+
+<main class="avisos-container">
+
+    <header class="avisos-header">
+        <div>
+            <span class="avisos-eyebrow">MÓDULO DE ENFERMERÍA</span>
+            <h1>Avisos médicos</h1>
+            <p>Comunicación y seguimiento de situaciones médicas con los tutores.</p>
+        </div>
+
+        <a href="/panel/enfermeria" class="avisos-back">
+            Volver al panel
+        </a>
+    </header>
+
+    <% if (mensaje) { %>
+        <div class="avisos-message">
+            <%= mensaje %>
+        </div>
+    <% } %>
+
+    <section class="avisos-summary">
+        <article class="avisos-summary-card avisos-summary-pending">
+            <span>Avisos pendientes</span>
+            <strong><%= avisos.filter(a => a.estado === 'Pendiente').length %></strong>
+        </article>
+
+        <article class="avisos-summary-card avisos-summary-done">
+            <span>Avisos comunicados</span>
+            <strong><%= avisos.filter(a => a.estado === 'Comunicado').length %></strong>
+        </article>
+
+        <article class="avisos-summary-card avisos-summary-total">
+            <span>Total de avisos</span>
+            <strong><%= avisos.length %></strong>
+        </article>
+    </section>
+
+    <section class="avisos-panel">
+        <div class="avisos-section-heading">
+            <div>
+                <h2>Registrar nuevo aviso</h2>
+                <p>Completa la información para comunicar una situación médica.</p>
+            </div>
+        </div>
+
+        <form
+            action="/panel/enfermeria/avisos/nuevo"
+            method="POST"
+            class="avisos-form"
+        >
+
+            <div class="avisos-form-grid">
+
+                <div class="avisos-field">
+                    <label for="idMenor">Seleccionar menor</label>
+                    <select id="idMenor" name="idMenor" required>
+                        <option value="">Selecciona un menor</option>
+
+                        <% menores.forEach(menor => { %>
+                            <option
+                                value="<%= menor.idMenor %>"
+                                data-tutor="<%= menor.idTutor %>"
+                                data-nombre="<%= menor.nombreTutor %> <%= menor.apellidosTutor %>"
+                                data-parentesco="<%= menor.parentesco %>"
+                            >
+                                <%= menor.nombre %> <%= menor.apellidos %>
+                            </option>
+                        <% }) %>
+                    </select>
+                </div>
+
+                <div class="avisos-field">
+                    <label>Tutor principal</label>
+                    <div class="avisos-tutor-box">
+                        <strong id="nombreTutor">Selecciona primero un menor.</strong>
+                        <span>El tutor se asigna automáticamente.</span>
+                    </div>
+                    <input type="hidden" id="idTutor" name="idTutor" required>
+                </div>
+
+                <div class="avisos-field avisos-field-full">
+                    <label for="motivo">Motivo del aviso</label>
+                    <textarea
+                        id="motivo"
+                        name="motivo"
+                        rows="4"
+                        required
+                        placeholder="Describe la situación médica que se debe comunicar..."
+                    ></textarea>
+                </div>
+
+                <div class="avisos-field">
+                    <label for="medioComunicacion">Medio de comunicación</label>
+                    <select
+                        id="medioComunicacion"
+                        name="medioComunicacion"
+                        required
+                    >
+                        <option value="">Selecciona un medio</option>
+                        <option value="Llamada">Llamada</option>
+                        <option value="Mensaje">Mensaje</option>
+                        <option value="Presencial">Presencial</option>
+                        <option value="Correo">Correo</option>
+                    </select>
+                </div>
+
+                <div class="avisos-field avisos-field-full">
+                    <label for="observaciones">Observaciones adicionales</label>
+                    <textarea
+                        id="observaciones"
+                        name="observaciones"
+                        rows="3"
+                        placeholder="Información adicional..."
+                    ></textarea>
+                </div>
+
+            </div>
+
+            <div class="avisos-form-footer">
+                <p>El aviso se guardará inicialmente como <strong>Pendiente</strong>.</p>
+                <button type="submit" class="avisos-button-primary">
+                    Guardar aviso médico
+                </button>
+            </div>
+
+        </form>
+    </section>
+
+    <section class="avisos-history">
+        <div class="avisos-section-heading">
+            <div>
+                <h2>Historial de avisos médicos</h2>
+                <p>Consulta y actualiza el seguimiento de las comunicaciones.</p>
+            </div>
+        </div>
+
+        <% if (avisos.length === 0) { %>
+
+            <div class="avisos-empty">
+                <h3>Aún no hay avisos registrados</h3>
+                <p>Cuando registres un aviso médico, aparecerá aquí su historial.</p>
+            </div>
+
+        <% } else { %>
+
+            <div class="avisos-history-list">
+                <% avisos.forEach(aviso => { %>
+
+                    <article class="aviso-card">
+
+                        <div class="aviso-card-header">
+                            <div>
+                                <span class="aviso-card-label">MENOR</span>
+                                <h3>
+                                    <%= aviso.nombreMenor %>
+                                    <%= aviso.apellidosMenor %>
+                                </h3>
+                                <p class="aviso-tutor">
+                                    Tutora o tutor:
+                                    <strong>
+                                        <%= aviso.nombreTutor %>
+                                        <%= aviso.apellidosTutor %>
+                                    </strong>
+                                </p>
+                            </div>
+
+                            <span class="aviso-status <%= aviso.estado === 'Comunicado' ? 'aviso-status-done' : 'aviso-status-pending' %>">
+                                <%= aviso.estado %>
+                            </span>
+                        </div>
+
+                        <div class="aviso-card-details">
+
+                            <div class="aviso-detail">
+                                <span>Fecha del aviso</span>
+                                <strong>
+                                    <%= new Date(aviso.fechaHora).toLocaleString('es-MX') %>
+                                </strong>
+                            </div>
+
+                            <div class="aviso-detail">
+                                <span>Medio de comunicación</span>
+                                <strong><%= aviso.medioComunicacion %></strong>
+                            </div>
+
+                            <div class="aviso-detail aviso-detail-full">
+                                <span>Motivo</span>
+                                <p><%= aviso.motivo %></p>
+                            </div>
+
+                            <div class="aviso-detail aviso-detail-full">
+                                <span>Observaciones</span>
+                                <p><%= aviso.observaciones || 'Sin observaciones' %></p>
+                            </div>
+
+                            <% if (aviso.fechaComunicacion) { %>
+                                <div class="aviso-detail aviso-detail-full">
+                                    <span>Fecha de comunicación</span>
+                                    <strong>
+                                        <%= new Date(aviso.fechaComunicacion).toLocaleString('es-MX') %>
+                                    </strong>
+                                </div>
+                            <% } %>
+
+                        </div>
+
+<% if (aviso.estado === 'Pendiente') { %>
+
+    <form
+        action="/panel/enfermeria/avisos/<%= aviso.idAviso %>/estado"
+        method="POST"
+        class="aviso-update-form"
+    >
+        <input
+            type="hidden"
+            name="estado"
+            value="Comunicado"
+        >
+
+        <div class="avisos-pending-notice">
+            Este aviso todavía está pendiente de comunicación.
+        </div>
+
+        <button type="submit" class="avisos-button-primary">
+            Marcar como comunicado
+        </button>
+    </form>
+
+<% } else { %>
+
+    <div class="aviso-completed-notice">
+        <span class="aviso-completed-icon">✓</span>
+        <div>
+            <strong>Comunicación completada</strong>
+            <p>Este aviso ya fue comunicado al tutor.</p>
+        </div>
+    </div>
+
+<% } %>
+
+
+                    </article>
+
+                <% }) %>
+            </div>
+
+        <% } %>
+    </section>
+
+    <footer class="avisos-footer">
+        Guardería Conejitos · Módulo de Enfermería
+    </footer>
+
+</main>
+
+<script>
+    const selectorMenor = document.getElementById('idMenor');
+    const idTutor = document.getElementById('idTutor');
+    const nombreTutor = document.getElementById('nombreTutor');
+
+    selectorMenor.addEventListener('change', function () {
+        const opcion = this.options[this.selectedIndex];
+
+        idTutor.value = opcion.dataset.tutor || '';
+
+        if (idTutor.value) {
+            nombreTutor.textContent =
+                opcion.dataset.nombre + ' (' +
+                opcion.dataset.parentesco + ')';
+        } else {
+            nombreTutor.textContent = 'Selecciona primero un menor.';
+        }
+    });
+</script>
+
+</body>
+</html>

@@ -19,23 +19,23 @@
 
             <nav class="sidebar-nav">
                 <a href="/menu" class="nav-link">
-                    <span>🏠</span> Inicio
+                    <span>--</span> Inicio
                 </a>
                 <a href="/administracion"
                    class="nav-link <%= titulo === 'Administración' ? 'active' : '' %>">
-                    <span>👧</span> Administración
+                    <span>--</span> Administración
                 </a>
                 <a href="/recepcion"
                    class="nav-link <%= titulo === 'Recepción' ? 'active' : '' %>">
-                    <span>📋</span> Recepción
+                    <span>--</span> Recepción
                 </a>
                 <a href="/enfermeria"
                    class="nav-link <%= titulo === 'Enfermería' ? 'active' : '' %>">
-                    <span>💚</span> Enfermería
+                    <span>--</span> Enfermería
                 </a>
                 <a href="/cuartos"
                    class="nav-link <%= titulo === 'Cuartos' ? 'active' : '' %>">
-                    <span>🧸</span> Cuartos
+                    <span>--</span> Cuartos
                 </a>
             </nav>
 
@@ -49,16 +49,16 @@
                     <p class="eyebrow">GUARDERÍA CONEJITOS</p>
                     <h1>
                         <% if (titulo === 'Administración') { %>
-                            👧 Administración
+                             Administración
                         <% } else if (titulo === 'Recepción') { %>
-                            📋 Recepción
+                             Recepción
                         <% } else if (titulo === 'Enfermería') { %>
-                            💚 Enfermería
+                             Enfermería
                         <% } else { %>
-                            🧸 Cuartos o salas
+                             Cuartos o salas
                         <% } %>
                     </h1>
-                    <p>Gestiona la información de nuestra guardería.</p>
+                    <p>-----------</p>
                 </div>
             </header>
 
@@ -66,10 +66,10 @@
 
                 <section class="welcome-banner">
                     <div>
-                        <h2>¡Organicemos todo! 🌈</h2>
+                        <h2>---------------</h2>
                         <p>Administra la información de los menores y sus tutores.</p>
                     </div>
-                    <span class="banner-decoration">🐰</span>
+                    <span class="banner-decoration">--</span>
                 </section>
 
                 <h2 class="section-heading">¿Qué deseas hacer?</h2>
@@ -78,7 +78,7 @@
 
                     <a href="/administracion/menores/nuevo"
                        class="module-card card-yellow">
-                        <div class="module-icon">👶</div>
+                        <div class="module-icon">--</div>
                         <div>
                             <h2>Registrar menor</h2>
                             <p>Prepara el registro con los datos del niño o la niña.</p>
@@ -88,7 +88,7 @@
 
                     <a href="/administracion/tutores/nuevo"
                        class="module-card card-pink">
-                        <div class="module-icon">👨‍👩‍👧</div>
+                        <div class="module-icon">--</div>
                         <div>
                             <h2>Registrar tutor</h2>
                             <p>Prepara los datos de contacto de sus responsables.</p>
@@ -99,13 +99,58 @@
                     
                     <a href="/administracion/menores"
                          class="module-card card-green">
-                         <div class="module-icon">📋</div>
+                         <div class="module-icon">--</div>
                          <div>
                              <h2>Listado de menores</h2>
                              <p>Consulta los niños inscritos y los datos de sus tutores.</p>
                              <span class="module-action">Ver listado →</span>
                          </div>
                     </a>
+                    
+<a href="/administracion/grupos"
+   class="module-card card-purple">
+    <div class="module-icon">--</div>
+    <div>
+        <h2>Gestión de grupos</h2>
+        <p>Registra grupos, establece rangos de edad y controla su capacidad.</p>
+        <span class="module-action">Administrar grupos →</span>
+    </div>
+</a>
+
+<a href="/administracion/preregistros"
+   class="module-card card-yellow">
+    <div class="module-icon">--</div>
+    <div>
+        <h2>Pre-registro y reservaciones</h2>
+        <p>Registra a las madres y administra los espacios reservados para futuros ingresos.</p>
+        <span class="module-action">Administrar reservaciones →</span>
+    </div>
+</a>
+
+                    
+                    <% if (usuarioSesion && usuarioSesion.rol === 'Administrador') { %>
+
+    <a href="/administracion/usuarios"
+       class="module-card card-purple">
+
+        <div class="module-icon">--</div>
+
+        <div>
+            <h2>Gestión de usuarios</h2>
+
+            <p>
+                Registra empleados, asigna roles
+                y administra sus cuentas de acceso.
+            </p>
+
+            <span class="module-action">
+                Administrar usuarios →
+            </span>
+        </div>
+
+    </a>
+
+<% } %>
 
 
                 </section>
@@ -114,15 +159,15 @@
 
                 <section class="welcome-banner">
                     <div>
-                        <h2>¡Bienvenida a recepción! 🌷</h2>
+                        <h2>¡Bienvenida a recepción! --</h2>
                         <p>Esta área permitirá llevar el control de las entradas y salidas.</p>
                     </div>
-                    <span class="banner-decoration">📋</span>
+                    <span class="banner-decoration">---</span>
                 </section>
 
                 <section class="module-grid">
                     <article class="module-card card-pink">
-                        <div class="module-icon">🚪</div>
+                        <div class="module-icon">---</div>
                         <div>
                             <h2>Entradas y salidas</h2>
                             <p>Preparación de registros de asistencia y entrega.</p>
@@ -131,7 +176,7 @@
                     </article>
 
                     <article class="module-card card-yellow">
-                        <div class="module-icon">📝</div>
+                        <div class="module-icon">--</div>
                         <div>
                             <h2>Observaciones</h2>
                             <p>Registro previsto de incidencias y materiales faltantes.</p>
@@ -144,15 +189,15 @@
 
                 <section class="welcome-banner">
                     <div>
-                        <h2>¡Cuidemos su bienestar! 💚</h2>
+                        <h2>----------------- --</h2>
                         <p>Esta área estará dedicada al seguimiento de la salud infantil.</p>
                     </div>
-                    <span class="banner-decoration">🩺</span>
+                    <span class="banner-decoration">--</span>
                 </section>
 
                 <section class="module-grid">
                     <article class="module-card card-green">
-                        <div class="module-icon">🩺</div>
+                        <div class="module-icon">--</div>
                         <div>
                             <h2>Registros médicos</h2>
                             <p>Preparación para registrar síntomas, accidentes y observaciones.</p>
@@ -161,7 +206,7 @@
                     </article>
 
                     <article class="module-card card-purple">
-                        <div class="module-icon">💊</div>
+                        <div class="module-icon">---</div>
                         <div>
                             <h2>Medicamentos y crecimiento</h2>
                             <p>Seguimiento previsto de medicamentos, peso y estatura.</p>
@@ -174,15 +219,15 @@
 
                 <section class="welcome-banner">
                     <div>
-                        <h2>¡Un día lleno de aprendizajes! 🧸</h2>
+                        <h2>seleccion de salones  --</h2>
                         <p>Esta área ayudará a organizar las actividades de los grupos.</p>
                     </div>
-                    <span class="banner-decoration">🌈</span>
+                    <span class="banner-decoration">--</span>
                 </section>
 
                 <section class="module-grid">
                     <article class="module-card card-purple">
-                        <div class="module-icon">🧸</div>
+                        <div class="module-icon">--</div>
                         <div>
                             <h2>Grupos y actividades</h2>
                             <p>Preparación para organizar grupos y actividades diarias.</p>
@@ -191,7 +236,7 @@
                     </article>
 
                     <article class="module-card card-green">
-                        <div class="module-icon">🍎</div>
+                        <div class="module-icon">--</div>
                         <div>
                             <h2>Alimentación</h2>
                             <p>Preparación para registrar alimentos y observaciones.</p>
@@ -203,8 +248,8 @@
             <% } %>
 
             <footer class="dashboard-footer">
-                <span>🐰 Guardería Conejitos</span>
-                <span>Un lugar para crecer felices 💕</span>
+                <span>Guardería Conejitos</span>
+                <span>--------------------</span>
             </footer>
 
         </main>

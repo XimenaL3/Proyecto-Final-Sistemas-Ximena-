@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= titulo %> | Guardería Conejitos</title>
+    <link rel="stylesheet" href="/css/styles.css">
+    <style>
+        .lactantes-contenedor { max-width: 1100px; margin: 35px auto; padding: 24px; }
+        .lactantes-encabezado { background: linear-gradient(135deg,#f9e5ef,#eee8fa); padding: 30px; border-radius: 20px; margin-bottom: 25px; }
+        .lactantes-encabezado h1 { color:#435477; margin:0 0 10px; }
+        .lactantes-encabezado p { color:#68758e; }
+        .lactante-card { background:#fff; border:1px solid #eee3ef; border-radius:16px; padding:22px; margin-bottom:18px; box-shadow:0 4px 14px rgba(80,80,110,.05); }
+        .lactante-card h2 { color:#435477; margin:0 0 14px; font-size:21px; }
+        .plan-actual { background:#f7f4fa; border-radius:12px; padding:15px; margin:12px 0 18px; color:#596780; }
+        .lactantes-form { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; }
+        .lactantes-campo { display:flex; flex-direction:column; gap:7px; }
+        .lactantes-campo-completo { grid-column:1/-1; }
+        .lactantes-campo label { color:#435477; font-weight:600; }
+        .lactantes-campo input,.lactantes-campo select,.lactantes-campo textarea { width:100%; box-sizing:border-box; padding:11px; border:1px solid #ddd3e5; border-radius:9px; font:inherit; }
+        .lactantes-campo textarea { min-height:75px; resize:vertical; }
+        .lactantes-boton,.lactantes-regresar { display:inline-block; border:0; border-radius:10px; padding:12px 18px; background:#e9d5e4; color:#65536f; font-weight:bold; text-decoration:none; cursor:pointer; }
+        .lactantes-vacio { background:#f7f4fa; padding:22px; border-radius:14px; text-align:center; color:#68758e; }
+        .lactantes-exito { background:#e7f5eb; color:#47835a; padding:13px; border-radius:10px; margin-bottom:20px; }
+        @media(max-width:650px) { .lactantes-contenedor{padding:14px;margin:15px auto}.lactantes-form{grid-template-columns:1fr}.lactantes-campo-completo{grid-column:auto} }
+    </style>
+</head>
+<body>
+<main class="lactantes-contenedor">
+    <header class="lactantes-encabezado">
+        <h1>Alimentación individual de lactantes</h1>
+        <p>Registra y consulta las indicaciones de alimentación autorizadas para cada bebé.</p>
+    </header>
+
+    <% if (mensaje === '1') { %>
+        <div class="lactantes-exito">El plan de alimentación se guardó correctamente.</div>
+    <% } %>
+
+    <% if (menores && menores.length > 0) { %>
+        <% menores.forEach(menor => { %>
+            <article class="lactante-card">
+                <h2><%= menor.nombre %> <%= menor.apellidos %></h2>
+
+                <% if (menor.idPlan) { %>
+                    <div class="plan-actual">
+                        <strong>Plan actual:</strong> <%= menor.tipoAlimentacion %><br>
+                        <strong>Alimentación:</strong> <%= menor.descripcion %><br>
+                        <% if (menor.indicaciones) { %>
+                            <strong>Indicaciones:</strong> <%= menor.indicaciones %>
+                        <% } %>
+                    </div>
+                <% } else { %>
+                    <div class="lactantes-vacio">Este bebé todavía no tiene un plan de alimentación registrado.</div>
+                <% } %>
+
+                <form action="/administracion/alimentacion-lactantes/guardar" method="POST" class="lactantes-form">
+                    <input type="hidden" name="idMenor" value="<%= menor.idMenor %>">
+
+                    <div class="lactantes-campo">
+                        <label>Tipo de alimentación</label>
+                        <select name="tipoAlimentacion" required>
+                            <option value="">Selecciona una opción</option>
+                            <option value="Leche materna" <%= menor.tipoAlimentacion === 'Leche materna' ? 'selected' : '' %>>Leche materna</option>
+                            <option value="Formula" <%= menor.tipoAlimentacion === 'Formula' ? 'selected' : '' %>>Fórmula</option>
+                            <option value="Alimento autorizado" <%= menor.tipoAlimentacion === 'Alimento autorizado' ? 'selected' : '' %>>Alimento autorizado</option>
+                        </select>
+                    </div>
+
+                    <div class="lactantes-campo lactantes-campo-completo">
+                        <label>Descripción de la alimentación</label>
+                        <textarea name="descripcion" required placeholder="Ej. Fórmula indicada o alimento autorizado"><%= menor.descripcion || '' %></textarea>
+                    </div>
+
+                    <div class="lactantes-campo lactantes-campo-completo">
+                        <label>Indicaciones especiales (opcional)</label>
+                        <textarea name="indicaciones" placeholder="Ej. Horarios, cantidad e instrucciones autorizadas"><%= menor.indicaciones || '' %></textarea>
+                    </div>
+
+                    <div class="lactantes-campo lactantes-campo-completo">
+                        <button type="submit" class="lactantes-boton">Guardar plan de alimentación</button>
+                    </div>
+                </form>
+            </article>
+        <% }) %>
+    <% } else { %>
+        <div class="lactantes-vacio">No hay bebés activos registrados en Sala de lactantes.</div>
+    <% } %>
+
+    <a href="/menu" class="lactantes-regresar">Regresar al panel</a>
+</main>
+</body>
+</html>

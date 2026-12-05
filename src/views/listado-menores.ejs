@@ -7,97 +7,174 @@
     <title><%= titulo %> | Guardería Conejitos</title>
     <link rel="stylesheet" href="/css/styles.css">
 </head>
+
 <body class="dashboard-page">
 
 <div class="dashboard-layout">
 
+    <!-- MENÚ LATERAL -->
     <aside class="sidebar">
+
         <div class="sidebar-brand">
             <img src="/img/logo.png" alt="Logo de Conejitos">
             <p>Sistema de gestión</p>
         </div>
 
         <nav class="sidebar-nav">
-            <a href="/menu" class="nav-link">🏠 Inicio</a>
+            <a href="/menu" class="nav-link">Inicio</a>
+
             <a href="/administracion" class="nav-link active">
-                👧 Administración
+                Administración
             </a>
-            <a href="/recepcion" class="nav-link">📋 Recepción</a>
-            <a href="/enfermeria" class="nav-link">💚 Enfermería</a>
-            <a href="/cuartos" class="nav-link">🧸 Cuartos</a>
+
+            <a href="/recepcion" class="nav-link">Recepción</a>
+            <a href="/enfermeria" class="nav-link">Enfermería</a>
+            <a href="/cuartos" class="nav-link">Cuartos</a>
         </nav>
 
         <a href="/administracion" class="logout-link">
             ← Volver a Administración
         </a>
+
     </aside>
 
+    <!-- CONTENIDO PRINCIPAL -->
     <main class="dashboard-content">
 
         <header class="dashboard-header">
+
             <div>
                 <p class="eyebrow">MÓDULO DE ADMINISTRACIÓN</p>
-                <h1>Listado de menores 👧</h1>
-                <p>Consulta la información de los niños de la guardería.</p>
+
+                <h1>Listado de menores</h1>
+
+                <p>
+                    Consulta y administra la información de los niños
+                    de la guardería.
+                </p>
             </div>
 
             <a href="/administracion/menores/nuevo"
                class="button-primary">
                 + Registrar menor
             </a>
+
         </header>
 
+        <!-- BANNER -->
         <section class="welcome-banner">
+
             <div>
-                <h2>Todos nuestros pequeños en un solo lugar 💗</h2>
-                <p>Consulta sus datos generales y la información de sus tutores.</p>
+                <h2>Todos nuestros pequeños en un solo lugar</h2>
+
+                <p>
+                    Consulta sus datos generales y la información
+                    de sus tutores.
+                </p>
             </div>
-            <span class="banner-decoration">🐰</span>
+
+            <span class="banner-decoration"></span>
+
         </section>
 
+        <!-- LISTADO -->
         <section class="form-card">
 
             <div class="list-header">
+
                 <div>
                     <h2>Directorio de menores</h2>
-                    <p>Busca y consulta los registros de la guardería.</p>
+
+                    <p>
+                        Busca y consulta los registros de la guardería.
+                    </p>
                 </div>
-                <span class="list-badge">📋 Registro general</span>
+
+                <span class="list-badge">
+                    Registro general
+                </span>
+
             </div>
 
+            <!-- MENSAJE -->
+            <% if (typeof mensaje !== 'undefined' && mensaje) { %>
+
+                <p class="form-note">
+                    <%= mensaje %>
+                </p>
+
+            <% } %>
+
+            <!-- FILTROS -->
             <div class="search-toolbar">
+
                 <div class="field search-field">
-                    <label for="buscarMenor">Buscar menor</label>
+
+                    <label for="buscarMenor">
+                        Buscar menor
+                    </label>
+
                     <input
                         type="search"
                         id="buscarMenor"
                         placeholder="Escribe un nombre o apellido..."
                     >
+
                 </div>
 
                 <div class="field">
-                    <label for="filtrarGrupo">Grupo o sala</label>
+
+                    <label for="filtrarGrupo">
+                        Grupo o sala
+                    </label>
+
                     <select id="filtrarGrupo">
-                        <option value="">Todos los grupos</option>
-                        <option value="Sala 1">Sala 1</option>
-                        <option value="Sala 2">Sala 2</option>
-                        <option value="Sala 3">Sala 3</option>
+
+                        <option value="">
+                            Todos los grupos
+                        </option>
+
+                        <% if (typeof grupos !== 'undefined' && grupos) { %>
+
+                            <% grupos.forEach(grupo => { %>
+
+                                <option value="<%= grupo.nombreGrupo %>">
+                                    <%= grupo.nombreGrupo %>
+                                </option>
+
+                            <% }) %>
+
+                        <% } %>
+
                     </select>
+
                 </div>
 
                 <div class="field">
-                    <label for="filtrarEstado">Estado</label>
+
+                    <label for="filtrarEstado">
+                        Estado
+                    </label>
+
                     <select id="filtrarEstado">
+
                         <option value="">Todos</option>
                         <option value="Activo">Activo</option>
                         <option value="Baja">Baja</option>
+
                     </select>
+
                 </div>
+
             </div>
 
+            <!-- TABLA -->
             <div class="table-container">
+
                 <table class="children-table">
+
                     <thead>
+
                         <tr>
                             <th>ID</th>
                             <th>Nombre del menor</th>
@@ -107,42 +184,228 @@
                             <th>Estado</th>
                             <th>Acciones</th>
                         </tr>
+
                     </thead>
 
                     <tbody id="tablaMenores">
-                        <tr>
-                            <td colspan="7" class="empty-table">
-                                <span>🐰</span>
-                                <strong>Aún no hay menores registrados</strong>
-                                <p>
-                                    Cuando conectemos el formulario con la
-                                    base de datos, los registros aparecerán aquí.
-                                </p>
-                                <a href="/administracion/menores/nuevo"
-                                   class="button-primary">
-                                    Registrar primer menor
-                                </a>
-                            </td>
-                        </tr>
+
+                        <% if (menores && menores.length > 0) { %>
+
+                            <% menores.forEach(menor => { %>
+
+                                <tr
+                                    data-nombre="<%= (menor.nombre + ' ' + menor.apellidos).toLowerCase() %>"
+                                    data-grupo="<%= menor.nombreGrupo || '' %>"
+                                    data-estado="<%= menor.estado %>"
+                                >
+
+                                    <!-- IDENTIFICADOR -->
+                                    <td>
+                                        <%= menor.idMenor %>
+                                    </td>
+
+                                    <!-- NOMBRE -->
+                                    <td>
+                                        <strong>
+                                            <%= menor.nombre %>
+                                            <%= menor.apellidos %>
+                                        </strong>
+                                    </td>
+
+                                    <!-- EDAD -->
+                                    <td>
+
+                                        <% if (menor.edadMeses !== undefined && menor.edadMeses !== null) { %>
+
+                                            <% if (menor.edadMeses < 12) { %>
+
+                                                <%= menor.edadMeses %> meses
+
+                                            <% } else { %>
+
+                                                <%= Math.floor(menor.edadMeses / 12) %> años
+
+                                                <% if (menor.edadMeses % 12 > 0) { %>
+
+                                                    y <%= menor.edadMeses % 12 %> meses
+
+                                                <% } %>
+
+                                            <% } %>
+
+                                        <% } else { %>
+
+                                            Sin calcular
+
+                                        <% } %>
+
+                                    </td>
+
+                                    <!-- GRUPO -->
+                                    <td>
+                                        <%= menor.nombreGrupo || 'Sin grupo asignado' %>
+                                    </td>
+
+                                    <!-- TUTORES -->
+                                    <td>
+                                        <%= menor.tutores || 'Sin tutor relacionado' %>
+                                    </td>
+
+                                    <!-- ESTADO -->
+                                    <td>
+
+                                        <span class="status-badge">
+                                            <%= menor.estado %>
+                                        </span>
+
+                                    </td>
+
+                                    <!-- ACCIONES -->
+                                   
+
+<td>
+    <div class="actions-group">
+        <a
+            href="/administracion/menores/<%= menor.idMenor %>/editar"
+            class="button-secondary"
+        >
+            Editar
+        </a>
+
+        <a
+            href="/administracion/menores/<%= menor.idMenor %>/documentos"
+            class="button-primary"
+        >
+            Ver expediente
+        </a>
+    </div>
+</td>
+
+
+
+                                </tr>
+
+                            <% }) %>
+
+                        <% } else { %>
+
+                            <tr>
+
+                                <td colspan="7" class="empty-table">
+
+                                    <strong>
+                                        Aún no hay menores registrados
+                                    </strong>
+
+                                    <p>
+                                        Cuando registres un menor,
+                                        aparecerá aquí.
+                                    </p>
+
+                                    <a
+                                        href="/administracion/menores/nuevo"
+                                        class="button-primary"
+                                    >
+                                        Registrar primer menor
+                                    </a>
+
+                                </td>
+
+                            </tr>
+
+                        <% } %>
+
                     </tbody>
+
                 </table>
+
             </div>
 
+            <!-- TOTAL -->
             <p class="form-note">
-                Esta pantalla es una interfaz preliminar.
-                Los datos, tutores relacionados y filtros se conectarán
-                a la base de datos en la siguiente etapa.
+
+                Total de menores registrados:
+
+                <strong>
+                    <%= menores ? menores.length : 0 %>
+                </strong>
+
             </p>
 
         </section>
 
+        <!-- PIE -->
         <footer class="dashboard-footer">
-            <span>🐰 Guardería Conejitos</span>
-            <span>Un lugar para crecer felices 💕</span>
+
+            <span>Guardería Conejitos</span>
+
+            <span>Sistema de administración</span>
+
         </footer>
 
     </main>
+
 </div>
+
+<!-- FILTROS DINÁMICOS -->
+<script>
+
+document.addEventListener('DOMContentLoaded', () => {
+
+    const buscar = document.getElementById('buscarMenor');
+
+    const filtroGrupo = document.getElementById('filtrarGrupo');
+
+    const filtroEstado = document.getElementById('filtrarEstado');
+
+    const filas = document.querySelectorAll(
+        '#tablaMenores tr[data-nombre]'
+    );
+
+    function filtrarMenores() {
+
+        const texto = buscar.value.toLowerCase().trim();
+
+        const grupo = filtroGrupo.value;
+
+        const estado = filtroEstado.value;
+
+        filas.forEach(fila => {
+
+            const nombre = fila.dataset.nombre;
+
+            const grupoFila = fila.dataset.grupo;
+
+            const estadoFila = fila.dataset.estado;
+
+            const coincideNombre = nombre.includes(texto);
+
+            const coincideGrupo =
+                !grupo || grupoFila === grupo;
+
+            const coincideEstado =
+                !estado || estadoFila === estado;
+
+            fila.style.display =
+                coincideNombre &&
+                coincideGrupo &&
+                coincideEstado
+                    ? ''
+                    : 'none';
+
+        });
+
+    }
+
+    buscar.addEventListener('input', filtrarMenores);
+
+    filtroGrupo.addEventListener('change', filtrarMenores);
+
+    filtroEstado.addEventListener('change', filtrarMenores);
+
+});
+
+</script>
 
 </body>
 </html>

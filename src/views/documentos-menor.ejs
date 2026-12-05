@@ -1,0 +1,447 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title><%= titulo %> | Guardería Conejitos</title>
+    <link rel="stylesheet" href="/css/styles.css">
+</head>
+
+<body class="dashboard-page">
+
+<div class="dashboard-layout">
+
+    <aside class="sidebar">
+        <div class="sidebar-brand">
+            <img src="/img/logo.png" alt="Logo de Conejitos">
+            <p>Sistema de gestión</p>
+        </div>
+
+        <nav class="sidebar-nav">
+            <a href="/menu" class="nav-link">Inicio</a>
+            <a href="/administracion" class="nav-link active">Administración</a>
+            <a href="/recepcion" class="nav-link">Recepción</a>
+            <a href="/enfermeria" class="nav-link">Enfermería</a>
+            <a href="/cuartos" class="nav-link">Cuartos</a>
+        </nav>
+
+        <a href="/administracion/menores" class="logout-link">
+            ← Volver al listado
+        </a>
+    </aside>
+
+    <main class="dashboard-content">
+
+        <header class="dashboard-header">
+            <div>
+                <p class="eyebrow">MÓDULO DE ADMINISTRACIÓN</p>
+                <h1>Expediente del menor</h1>
+                <p>Información general, tutores y documentación.</p>
+            </div>
+
+            <a href="/administracion/menores" class="button-primary">
+                Volver al listado
+            </a>
+        </header>
+
+        <%
+            const total = documentos.length;
+
+            const entregados = documentos.filter(d =>
+                ['Entregado', 'En revisión', 'Aprobado'].includes(d.estado)
+            ).length;
+
+            const pendientes = documentos.filter(d =>
+                d.estado === 'Pendiente'
+            ).length;
+
+            const revision = documentos.filter(d =>
+                d.estado === 'En revisión'
+            ).length;
+
+            const aprobados = documentos.filter(d =>
+                d.estado === 'Aprobado'
+            ).length;
+
+            const porcentaje = total > 0
+                ? Math.round((entregados / total) * 100)
+                : 0;
+
+            const clasesEstado = {
+                'Pendiente': 'doc-pendiente',
+                'Entregado': 'doc-entregado',
+                'En revisión': 'doc-revision',
+                'Aprobado': 'doc-aprobado',
+                'Rechazado': 'doc-rechazado'
+            };
+
+            const fechaNacimiento = menor.fechaNacimiento
+                ? new Date(menor.fechaNacimiento + 'T00:00:00').toLocaleDateString('es-MX')
+                : 'No registrada';
+
+            const fechaIngreso = menor.fechaIngreso
+                ? new Date(menor.fechaIngreso + 'T00:00:00').toLocaleDateString('es-MX')
+                : 'No registrada';
+
+            const edadMeses = Number(menor.edadMeses || 0);
+            const anios = Math.floor(edadMeses / 12);
+            const meses = edadMeses % 12;
+
+            let edadTexto = 'No disponible';
+
+            if (menor.fechaNacimiento) {
+                edadTexto = anios > 0
+                    ? `${anios} año(s) y ${meses} mes(es)`
+                    : `${meses} mes(es)`;
+            }
+        %>
+
+        <!-- FICHA PRINCIPAL DEL MENOR -->
+        <section class="expediente-profile">
+
+            <div class="profile-avatar">
+                <span>
+                    <%= menor.nombre.charAt(0).toUpperCase() %>
+                </span>
+            </div>
+
+            <div class="profile-information">
+                <span class="profile-label">
+                    EXPEDIENTE DEL MENOR
+                </span>
+
+                <h2>
+                    <%= menor.nombre %> <%= menor.apellidos %>
+                </h2>
+
+                <p>
+                    Número de expediente:
+                    <strong>#<%= menor.idMenor %></strong>
+                </p>
+
+                <p>
+                    Grupo:
+                    <strong><%= menor.nombreGrupo || 'Sin asignar' %></strong>
+                </p>
+
+                <p>
+                    Estado:
+                    <strong><%= menor.estado || 'Sin especificar' %></strong>
+                </p>
+            </div>
+
+            <div class="profile-completion">
+                <span>Documentación entregada</span>
+                <strong><%= porcentaje %>%</strong>
+            </div>
+
+        </section>
+
+        <% if (mensaje) { %>
+            <div class="expediente-message">
+                <%= mensaje %>
+            </div>
+        <% } %>
+
+        <!-- INFORMACIÓN GENERAL DEL MENOR -->
+        <section class="expediente-documents">
+
+            <div class="documents-heading">
+                <div>
+                    <h2>Información general</h2>
+                    <p>Datos personales y administrativos del menor.</p>
+                </div>
+            </div>
+
+            <div class="expediente-summary">
+
+                <div class="summary-card">
+                    <span>Fecha de nacimiento</span>
+                    <strong><%= fechaNacimiento %></strong>
+                </div>
+
+                <div class="summary-card">
+                    <span>Edad</span>
+                    <strong><%= edadTexto %></strong>
+                </div>
+
+                <div class="summary-card">
+                    <span>Sexo</span>
+                    <strong><%= menor.sexo || 'No registrado' %></strong>
+                </div>
+
+                <div class="summary-card">
+                    <span>Fecha de ingreso</span>
+                    <strong><%= fechaIngreso %></strong>
+                </div>
+
+                <div class="summary-card">
+                    <span>Grupo asignado</span>
+                    <strong><%= menor.nombreGrupo || 'Sin asignar' %></strong>
+                </div>
+
+            </div>
+
+            <div class="field">
+                <label>Observaciones generales</label>
+                <p>
+                    <%= menor.observaciones || 'No hay observaciones registradas.' %>
+                </p>
+            </div>
+
+        </section>
+
+        <!-- TUTORES RELACIONADOS -->
+        <section class="expediente-documents">
+
+            <div class="documents-heading">
+                <div>
+                    <h2>Tutores relacionados</h2>
+                    <p>Personas responsables y autorizadas relacionadas con el menor.</p>
+                </div>
+            </div>
+
+            <% if (tutores && tutores.length > 0) { %>
+
+                <div class="expediente-summary">
+
+                    <% tutores.forEach(tutor => { %>
+
+                        <article class="summary-card">
+
+                            <span>
+                                <%= Number(tutor.tutorPrincipal) === 1
+                                    ? 'Tutor principal'
+                                    : 'Tutor relacionado' %>
+                            </span>
+
+                            <h3>
+                                <%= tutor.nombre %> <%= tutor.apellidos %>
+                            </h3>
+
+                            <p>
+                                **Parentesco:**
+                                <%= tutor.parentesco || 'No especificado' %>
+                            </p>
+
+                            <p>
+                                **Teléfono:**
+                                <%= tutor.telefono || 'No registrado' %>
+                            </p>
+
+                            <p>
+                                **Correo:**
+                                <%= tutor.correo || 'No registrado' %>
+                            </p>
+
+                            <p>
+                                **Domicilio:**
+                                <%= tutor.domicilio || 'No registrado' %>
+                            </p>
+
+                        </article>
+
+                    <% }) %>
+
+                </div>
+
+            <% } else { %>
+
+                <div class="document-empty">
+                    <h3>Sin tutores relacionados</h3>
+                    <p>
+                        Este menor todavía no tiene tutores vinculados
+                        a su expediente.
+                    </p>
+                </div>
+
+            <% } %>
+
+        </section>
+
+        <!-- RESUMEN DE DOCUMENTOS -->
+        <section class="expediente-summary">
+
+            <div class="summary-card summary-total">
+                <span>Total de documentos</span>
+                <strong><%= total %></strong>
+            </div>
+
+            <div class="summary-card summary-delivered">
+                <span>Entregados</span>
+                <strong><%= entregados %></strong>
+            </div>
+
+            <div class="summary-card summary-pending">
+                <span>Pendientes</span>
+                <strong><%= pendientes %></strong>
+            </div>
+
+            <div class="summary-card summary-review">
+                <span>En revisión</span>
+                <strong><%= revision %></strong>
+            </div>
+
+            <div class="summary-card summary-approved">
+                <span>Aprobados</span>
+                <strong><%= aprobados %></strong>
+            </div>
+
+        </section>
+
+        <!-- AVANCE DEL EXPEDIENTE -->
+        <section class="expediente-progress">
+
+            <div class="progress-heading">
+                <div>
+                    <h3>Avance del expediente</h3>
+                    <p>Seguimiento de la documentación requerida.</p>
+                </div>
+
+                <strong><%= entregados %> de <%= total %></strong>
+            </div>
+
+            <div class="progress-background">
+                <div class="progress-value"
+                     style="width: <%= porcentaje %>%">
+                </div>
+            </div>
+
+            <span class="progress-description">
+                <%= porcentaje %>% de documentos recibidos o en proceso de revisión.
+            </span>
+
+        </section>
+
+        <!-- DOCUMENTACIÓN -->
+        <section class="expediente-documents">
+
+            <div class="documents-heading">
+                <div>
+                    <h2>Documentación requerida</h2>
+                    <p>Consulta y actualiza el estado de cada documento.</p>
+                </div>
+            </div>
+
+            <% if (documentos.length > 0) { %>
+
+                <% documentos.forEach(documento => { %>
+
+                    <article class="document-card">
+
+                        <div class="document-card-header">
+
+                            <div class="document-icon">
+                                <span>DOC</span>
+                            </div>
+
+                            <div class="document-information">
+                                <h3>
+                                    <%= documento.tipoDocumento %>
+                                </h3>
+
+                                <span class="document-date">
+                                    Entrega:
+                                    <%= documento.fechaEntrega
+                                        ? new Date(documento.fechaEntrega).toLocaleDateString('es-MX', {timeZone:'UTC'})
+                                        : 'Sin entregar' %>
+                                </span>
+                            </div>
+
+                            <span class="document-state <%= clasesEstado[documento.estado] || 'doc-pendiente' %>">
+                                <%= documento.estado %>
+                            </span>
+
+                        </div>
+
+                        <form
+                            action="/administracion/menores/<%= menor.idMenor %>/documentos/<%= documento.idDocumento %>"
+                            method="POST"
+                            class="document-update-form"
+                        >
+
+                            <div class="document-fields">
+
+                                <div class="field">
+                                    <label>Estado del documento</label>
+
+                                    <select name="estado" required>
+                                        <% [
+                                            'Pendiente',
+                                            'Entregado',
+                                            'En revisión',
+                                            'Aprobado',
+                                            'Rechazado'
+                                        ].forEach(estado => { %>
+
+                                            <option
+                                                value="<%= estado %>"
+                                                <%= documento.estado === estado ? 'selected' : '' %>
+                                            >
+                                                <%= estado %>
+                                            </option>
+
+                                        <% }) %>
+                                    </select>
+                                </div>
+
+                                <div class="field">
+                                    <label>Fecha de revisión</label>
+
+                                    <input
+                                        type="text"
+                                        readonly
+                                        value="<%= documento.fechaRevision
+                                            ? new Date(documento.fechaRevision).toLocaleDateString('es-MX', {timeZone:'UTC'})
+                                            : 'Sin revisar' %>"
+                                    >
+                                </div>
+
+                            </div>
+
+                            <div class="field">
+                                <label>Observaciones</label>
+
+                                <textarea
+                                    name="observaciones"
+                                    rows="2"
+                                    placeholder="Agregar comentarios sobre el documento..."
+                                ><%= documento.observaciones || '' %></textarea>
+                            </div>
+
+                            <div class="document-actions">
+                                <button type="submit" class="button-primary">
+                                    Guardar cambios
+                                </button>
+                            </div>
+
+                        </form>
+
+                    </article>
+
+                <% }) %>
+
+            <% } else { %>
+
+                <div class="document-empty">
+                    <h3>Sin documentos registrados</h3>
+                    <p>
+                        Este menor todavía no tiene documentos en su expediente.
+                    </p>
+                </div>
+
+            <% } %>
+
+        </section>
+
+        <footer class="dashboard-footer">
+            <span>Guardería Conejitos</span>
+            <span>Expediente del menor</span>
+        </footer>
+
+    </main>
+</div>
+
+</body>
+</html>

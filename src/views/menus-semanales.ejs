@@ -1,0 +1,390 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title><%= titulo %> | Guardería Conejitos</title>
+    <link rel="stylesheet" href="/css/styles.css">
+
+    <style>
+        .menus-container {
+            max-width: 1250px;
+            margin: 35px auto;
+            padding: 25px;
+        }
+
+        .menus-header {
+            background: linear-gradient(135deg, #f9e5ef, #eee8fa);
+            padding: 30px;
+            border-radius: 20px;
+            margin-bottom: 25px;
+        }
+
+        .menus-header h1 {
+            color: #435477;
+            margin-bottom: 10px;
+        }
+
+        .menus-header p {
+            color: #68758e;
+        }
+
+        .grupo-menu {
+            background: white;
+            border: 1px solid #eee8f1;
+            border-radius: 18px;
+            padding: 22px;
+            margin-bottom: 25px;
+            box-shadow: 0 4px 14px rgba(80,80,110,.06);
+        }
+
+        .grupo-menu h2 {
+            color: #435477;
+            margin-bottom: 8px;
+        }
+
+        .grupo-menu > p {
+            color: #68758e;
+            margin-bottom: 18px;
+        }
+
+        .tabla-menu {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 650px;
+        }
+
+        .tabla-contenedor {
+            overflow-x: auto;
+        }
+
+        .tabla-menu th,
+        .tabla-menu td {
+            padding: 13px;
+            border: 1px solid #eee8f1;
+            text-align: left;
+            vertical-align: top;
+            color: #596781;
+        }
+
+        .tabla-menu th {
+            background: #f7f0f7;
+            color: #435477;
+        }
+
+        .tabla-menu td:first-child {
+            font-weight: bold;
+            background: #fdf7fb;
+            color: #435477;
+        }
+
+        .nota-menu {
+            background: #fff7e9;
+            color: #806b45;
+            padding: 15px;
+            border-radius: 12px;
+            margin-top: 18px;
+            line-height: 1.5;
+        }
+
+        .boton-regresar-menu {
+            display: inline-block;
+            background: #e9d5e4;
+            color: #65536f;
+            text-decoration: none;
+            padding: 12px 20px;
+            border-radius: 10px;
+            font-weight: bold;
+        }
+
+        @media (max-width: 650px) {
+            .menus-container {
+                padding: 12px;
+            }
+
+            .grupo-menu {
+                padding: 15px;
+            }
+        }
+    </style>
+</head>
+
+
+<body>
+
+<main class="menus-container">
+
+    <header class="menus-header">
+        <h1>Programación de menús semanales</h1>
+        <p>
+            Registra los alimentos que se ofrecerán a cada grupo
+            durante la semana.
+        </p>
+        <% if (mensaje) { %>
+    <div class="nota-menu">
+        <%= mensaje %>
+    </div>
+<% } %>
+    </header>
+
+    <section class="grupo-menu">
+
+        <h2>Registrar nuevo menú</h2>
+        <p>Selecciona el grupo y captura los alimentos de cada día.</p>
+
+        <form action="/administracion/menus-semanales/guardar"
+              method="POST">
+
+            <div style="margin-bottom: 18px;">
+                <label for="idGrupo"><strong>Grupo:</strong></label>
+
+                <select id="idGrupo"
+                        name="idGrupo"
+                        required
+                        style="width:100%; padding:12px; margin-top:8px; border-radius:8px;">
+
+                    <option value="">Selecciona un grupo</option>
+
+                    <% grupos
+                        .filter(grupo => Number(grupo.idGrupo) !== 1)
+                        .forEach(grupo => { %>
+
+                        <option value="<%= grupo.idGrupo %>">
+                            <%= grupo.nombreGrupo %>
+                            (<%= grupo.edadMinimaMeses %> a
+                            <%= grupo.edadMaximaMeses %> meses)
+                        </option>
+
+                    <% }) %>
+
+                </select>
+            </div>
+
+            <div style="display:flex; gap:20px; flex-wrap:wrap; margin-bottom:22px;">
+
+                <div style="flex:1; min-width:200px;">
+                    <label for="fechaInicio">
+                        <strong>Inicio de semana:</strong>
+                    </label>
+
+                    <input type="date"
+                           id="fechaInicio"
+                           name="fechaInicio"
+                           required
+                           style="width:100%; padding:12px; margin-top:8px; border-radius:8px;">
+                </div>
+
+                <div style="flex:1; min-width:200px;">
+                    <label for="fechaFin">
+                        <strong>Fin de semana:</strong>
+                    </label>
+
+                    <input type="date"
+                           id="fechaFin"
+                           name="fechaFin"
+                           required
+                           style="width:100%; padding:12px; margin-top:8px; border-radius:8px;">
+                </div>
+
+            </div>
+
+            <h2>Alimentos de la semana</h2>
+
+            <div class="tabla-contenedor">
+
+                <table class="tabla-menu">
+
+                    <thead>
+                        <tr>
+                            <th>Día</th>
+                            <th>Desayuno</th>
+                            <th>Comida</th>
+                            <th>Merienda</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        <% const dias = [
+                            { valor: 'Lunes', nombre: 'Lunes' },
+                            { valor: 'Martes', nombre: 'Martes' },
+                            { valor: 'Miercoles', nombre: 'Miércoles' },
+                            { valor: 'Jueves', nombre: 'Jueves' },
+                            { valor: 'Viernes', nombre: 'Viernes' }
+                        ]; %>
+
+                        <% dias.forEach(dia => { %>
+
+                            <tr>
+                                <td><strong><%= dia.nombre %></strong></td>
+
+                                <td>
+                                    <textarea
+                                        name="alimentos_<%= dia.valor %>_Desayuno"
+                                        placeholder="Escribe el desayuno"
+                                        required
+                                        style="width:100%; min-width:150px; min-height:75px;"></textarea>
+                                </td>
+
+                                <td>
+                                    <textarea
+                                        name="alimentos_<%= dia.valor %>_Comida"
+                                        placeholder="Escribe la comida"
+                                        required
+                                        style="width:100%; min-width:150px; min-height:75px;"></textarea>
+                                </td>
+
+                                <td>
+                                    <textarea
+                                        name="alimentos_<%= dia.valor %>_Merienda"
+                                        placeholder="Escribe la merienda"
+                                        required
+                                        style="width:100%; min-width:150px; min-height:75px;"></textarea>
+                                </td>
+                            </tr>
+
+                        <% }) %>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+            <button type="submit"
+                    class="button-primary"
+                    style="margin-top:22px; border:none; cursor:pointer;">
+                Guardar menú semanal
+            </button>
+
+        </form>
+
+    </section>
+
+    <section class="grupo-menu">
+
+
+<!-- MENÚS SEMANALES GUARDADOS -->
+
+<section class="grupo-menu">
+
+    <h2>Menús registrados</h2>
+
+    <p>
+        Consulta los alimentos programados para cada grupo y semana.
+    </p>
+
+    <% if (menus && menus.length > 0) { %>
+
+        <% menus.forEach(menu => { %>
+
+            <div style="background:#fdf7fb; padding:18px; border-radius:14px; margin-bottom:22px;">
+
+                <h3 style="color:#435477;">
+                    <%= menu.nombreGrupo %>
+                </h3>
+
+                <p>
+                    Semana:
+                    <strong><%= menu.fechaInicio %></strong>
+                    al
+                    <strong><%= menu.fechaFin %></strong>
+                </p>
+
+                <div class="tabla-contenedor">
+
+                    <table class="tabla-menu">
+
+                        <thead>
+                            <tr>
+                                <th>Día</th>
+                                <th>Desayuno</th>
+                                <th>Comida</th>
+                                <th>Merienda</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+
+                            <% const diasConsulta = [
+                                'Lunes',
+                                'Martes',
+                                'Miercoles',
+                                'Jueves',
+                                'Viernes'
+                            ]; %>
+
+                            <% diasConsulta.forEach(dia => { %>
+
+                                <tr>
+                                    <td>
+                                        <%= dia === 'Miercoles'
+                                            ? 'Miércoles'
+                                            : dia %>
+                                    </td>
+
+                                    <% ['Desayuno', 'Comida', 'Merienda'].forEach(tipo => {
+                                        const detalle = menu.detalles.find(
+                                            d => d.diaSemana === dia &&
+                                                 d.tipoComida === tipo
+                                        );
+                                    %>
+
+                                        <td>
+                                            <%= detalle
+                                                ? detalle.alimentos
+                                                : 'Sin registrar' %>
+                                        </td>
+
+                                    <% }) %>
+
+                                </tr>
+
+                            <% }) %>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+        <% }) %>
+
+    <% } else { %>
+
+        <div class="nota-menu">
+            Todavía no hay menús semanales registrados.
+        </div>
+
+    <% } %>
+
+</section>
+
+
+        <h2>Sala de lactantes</h2>
+        <p>De 1 a 12 meses</p>
+
+        <div class="nota-menu">
+            La alimentación de cada bebé se manejará individualmente.
+            Se registrará la leche materna, fórmula y los alimentos
+            autorizados para cada menor. No se asignará un menú general
+            a esta sala.
+        </div>
+
+    </section>
+
+    <p>
+        <a href="/menu" class="boton-regresar-menu">
+            Regresar al panel
+        </a>
+    </p>
+
+</main>
+
+</body>
+</html>
+
+

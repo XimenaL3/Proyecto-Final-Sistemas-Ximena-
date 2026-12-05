@@ -1,0 +1,392 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title><%= titulo %> | Guardería Conejitos</title>
+
+    <link rel="stylesheet" href="/css/styles.css">
+
+    <style>
+        .asignacion-grupos {
+            display: none;
+            margin-top: 20px;
+            padding: 20px;
+            background: #f3effb;
+            border: 1px solid #e5d9f2;
+            border-radius: 14px;
+        }
+
+        .asignacion-grupos h3 {
+            color: #435477;
+            margin-bottom: 10px;
+        }
+
+        .grupo-opcion {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px;
+            margin: 8px 0;
+            background: white;
+            border-radius: 9px;
+            color: #435477;
+        }
+
+        .grupo-opcion input {
+            width: auto;
+            margin: 0;
+        }
+
+        .ayuda-grupos {
+            color: #68758e;
+            font-size: 14px;
+        }
+    </style>
+</head>
+
+<body>
+
+<main class="container">
+
+    <header>
+        <h1>Gestión de usuarios</h1>
+        <p>Administración de las cuentas del personal.</p>
+    </header>
+
+
+    <!-- MENSAJE -->
+
+    <% if (mensaje) { %>
+        <div class="card">
+            <p><%= mensaje %></p>
+        </div>
+    <% } %>
+
+
+    <!-- REGISTRAR USUARIO -->
+
+    <section class="card">
+
+        <h2>Registrar usuario</h2>
+
+        <form
+            action="/administracion/usuarios"
+            method="POST"
+            id="formularioUsuario"
+        >
+
+            <label for="nombreCompleto">
+                Nombre completo
+            </label>
+
+            <input
+                type="text"
+                id="nombreCompleto"
+                name="nombreCompleto"
+                maxlength="150"
+                required
+            >
+
+
+            <label for="nombreUsuario">
+                Nombre de usuario
+            </label>
+
+            <input
+                type="text"
+                id="nombreUsuario"
+                name="nombreUsuario"
+                maxlength="50"
+                required
+            >
+
+
+            <label for="correo">
+                Correo electrónico
+            </label>
+
+            <input
+                type="email"
+                id="correo"
+                name="correo"
+                maxlength="150"
+            >
+
+
+            <label for="contrasena">
+                Contraseña
+            </label>
+
+            <input
+                type="password"
+                id="contrasena"
+                name="contrasena"
+                minlength="8"
+                required
+            >
+
+
+            <label for="confirmarContrasena">
+                Confirmar contraseña
+            </label>
+
+            <input
+                type="password"
+                id="confirmarContrasena"
+                name="confirmarContrasena"
+                minlength="8"
+                required
+            >
+
+
+            <label for="idRol">
+                Rol del usuario
+            </label>
+
+            <select id="idRol" name="idRol" required>
+
+                <option value="">Selecciona un rol</option>
+
+                <% roles.forEach(rol => { %>
+
+                    <option value="<%= rol.idRol %>">
+                        <%= rol.nombreRol %>
+                    </option>
+
+                <% }) %>
+
+            </select>
+
+
+            <!-- ASIGNACIÓN DE GRUPOS -->
+
+            <div
+                id="asignacionGrupos"
+                class="asignacion-grupos"
+            >
+
+                <h3>Asignación de grupos</h3>
+
+                <p class="ayuda-grupos">
+                    Selecciona los grupos que tendrá asignados
+                    este responsable.
+                </p>
+
+                <% if (grupos && grupos.length > 0) { %>
+
+                    <% grupos.forEach(grupo => { %>
+
+                        <label class="grupo-opcion">
+
+                            <input
+                                type="checkbox"
+                                name="idGrupos"
+                                value="<%= grupo.idGrupo %>"
+                                class="grupo-checkbox"
+                            >
+
+                            <span>
+                                <%= grupo.nombreGrupo %>
+                            </span>
+
+                        </label>
+
+                    <% }) %>
+
+                <% } else { %>
+
+                    <p>
+                        No hay grupos activos disponibles.
+                        Registra un grupo antes de crear al responsable.
+                    </p>
+
+                <% } %>
+
+                <p
+                    id="errorGrupos"
+                    style="display:none; color:#b54747;"
+                >
+                    Selecciona al menos un grupo.
+                </p>
+
+            </div>
+
+
+            <button type="submit">
+                Registrar usuario
+            </button>
+
+        </form>
+
+    </section>
+
+
+    <!-- USUARIOS REGISTRADOS -->
+
+    <section class="card">
+
+        <h2>Usuarios registrados</h2>
+
+        <% if (usuarios.length === 0) { %>
+
+            <p>Aún no hay usuarios registrados.</p>
+
+        <% } else { %>
+
+            <div style="overflow-x: auto;">
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>Nombre completo</th>
+                            <th>Usuario</th>
+                            <th>Correo</th>
+                            <th>Rol</th>
+                            <th>Estado</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        <% usuarios.forEach(usuario => { %>
+
+                            <tr>
+
+                                <td>
+                                    <%= usuario.nombreCompleto %>
+                                </td>
+
+                                <td>
+                                    <%= usuario.nombreUsuario %>
+                                </td>
+
+                                <td>
+                                    <%= usuario.correo || 'No registrado' %>
+                                </td>
+
+                                <td>
+                                    <%= usuario.nombreRol %>
+                                </td>
+
+                                <td>
+                                    <%= Number(usuario.activo) === 1
+                                        ? 'Activo'
+                                        : 'Inactivo' %>
+                                </td>
+
+                            </tr>
+
+                        <% }) %>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        <% } %>
+
+    </section>
+
+
+    <a href="/menu">
+        Volver al panel administrativo
+    </a>
+
+</main>
+
+
+<!-- MOSTRAR GRUPOS SEGÚN EL ROL -->
+
+<script>
+
+    const selectorRol = document.getElementById('idRol');
+
+    const asignacionGrupos =
+        document.getElementById('asignacionGrupos');
+
+    const formularioUsuario =
+        document.getElementById('formularioUsuario');
+
+    const errorGrupos =
+        document.getElementById('errorGrupos');
+
+    const gruposCheckbox =
+        document.querySelectorAll('.grupo-checkbox');
+
+
+    function actualizarGrupos() {
+
+        const opcionSeleccionada =
+            selectorRol.options[selectorRol.selectedIndex];
+
+        const esResponsable =
+            opcionSeleccionada &&
+            opcionSeleccionada.textContent.trim() ===
+            'ResponsableCuartos';
+
+        asignacionGrupos.style.display =
+            esResponsable ? 'block' : 'none';
+
+        if (!esResponsable) {
+
+            gruposCheckbox.forEach(grupo => {
+                grupo.checked = false;
+            });
+
+            errorGrupos.style.display = 'none';
+        }
+    }
+
+
+    selectorRol.addEventListener(
+        'change',
+        actualizarGrupos
+    );
+
+
+    formularioUsuario.addEventListener(
+        'submit',
+        function(event) {
+
+            const opcionSeleccionada =
+                selectorRol.options[selectorRol.selectedIndex];
+
+            const esResponsable =
+                opcionSeleccionada &&
+                opcionSeleccionada.textContent.trim() ===
+                'ResponsableCuartos';
+
+            if (esResponsable) {
+
+                const grupoSeleccionado =
+                    Array.from(gruposCheckbox).some(
+                        grupo => grupo.checked
+                    );
+
+                if (!grupoSeleccionado) {
+
+                    event.preventDefault();
+
+                    errorGrupos.style.display = 'block';
+
+                    asignacionGrupos.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'center'
+                    });
+                }
+            }
+        }
+    );
+
+
+    actualizarGrupos();
+
+</script>
+
+</body>
+</html>

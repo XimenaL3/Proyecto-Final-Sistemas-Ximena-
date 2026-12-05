@@ -1,0 +1,358 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= titulo %> | Guardería Conejitos</title>
+    <link rel="stylesheet" href="/css/styles.css">
+</head>
+
+<body class="avisos-page">
+
+<main class="avisos-container">
+
+    <header class="avisos-header">
+        <div>
+            <span class="avisos-eyebrow">MÓDULO DE ENFERMERÍA</span>
+            <h1>Control de medicamentos</h1>
+            <p>Registro y seguimiento de medicamentos de los menores.</p>
+        </div>
+
+        <a href="/panel/enfermeria" class="avisos-back">
+            Volver al panel
+        </a>
+    </header>
+
+    <% if (mensaje) { %>
+        <div class="avisos-message">
+            <%= mensaje %>
+        </div>
+    <% } %>
+
+    <!-- RESUMEN DE MEDICAMENTOS -->
+    <section class="avisos-summary">
+
+        <article class="avisos-summary-card avisos-summary-pending">
+            <span>Medicamentos pendientes</span>
+            <strong>
+                <%= medicamentos.filter(m => m.estado === 'Pendiente').length %>
+            </strong>
+        </article>
+
+        <article class="avisos-summary-card avisos-summary-done">
+            <span>Administrados</span>
+            <strong>
+                <%= medicamentos.filter(m => m.estado === 'Administrado').length %>
+            </strong>
+        </article>
+
+        <article class="avisos-summary-card avisos-summary-total">
+            <span>Omitidos</span>
+            <strong>
+                <%= medicamentos.filter(m => m.estado === 'Omitido').length %>
+            </strong>
+        </article>
+
+    </section>
+
+    <!-- FORMULARIO DE REGISTRO -->
+    <section class="avisos-panel">
+
+        <div class="avisos-section-heading">
+            <div>
+                <h2>Registrar medicamento</h2>
+                <p>Completa los datos del medicamento y las indicaciones correspondientes.</p>
+            </div>
+        </div>
+
+        <form
+            action="/panel/enfermeria/medicamentos/nuevo"
+            method="POST"
+            class="avisos-form"
+        >
+
+            <div class="avisos-form-grid">
+
+                <div class="avisos-field avisos-field-full">
+                    <label for="idMenor">Seleccionar menor</label>
+
+                    <select id="idMenor" name="idMenor" required>
+                        <option value="">Selecciona un menor</option>
+
+                        <% menores.forEach(menor => { %>
+                            <option value="<%= menor.idMenor %>">
+                                <%= menor.nombre %> <%= menor.apellidos %>
+                            </option>
+                        <% }) %>
+
+                    </select>
+                </div>
+
+                <div class="avisos-field">
+                    <label for="nombreMedicamento">Nombre del medicamento</label>
+
+                    <input
+                        type="text"
+                        id="nombreMedicamento"
+                        name="nombreMedicamento"
+                        maxlength="150"
+                        placeholder="Nombre del medicamento"
+                        required
+                    >
+                </div>
+
+                <div class="avisos-field">
+                    <label for="dosis">Dosis indicada</label>
+
+                    <input
+                        type="text"
+                        id="dosis"
+                        name="dosis"
+                        maxlength="100"
+                        placeholder="Ejemplo: 5 ml"
+                        required
+                    >
+                </div>
+
+                <div class="avisos-field avisos-field-full">
+                    <label for="fechaHora">Fecha y hora programada</label>
+
+                    <input
+                        type="datetime-local"
+                        id="fechaHora"
+                        name="fechaHora"
+                        required
+                    >
+                </div>
+
+                <div class="avisos-field avisos-field-full">
+                    <label for="indicaciones">Indicaciones médicas</label>
+
+                    <textarea
+                        id="indicaciones"
+                        name="indicaciones"
+                        rows="3"
+                        placeholder="Indicaciones de la receta o autorización médica..."
+                    ></textarea>
+                </div>
+
+                <div class="avisos-field avisos-field-full">
+                    <label for="observaciones">Observaciones</label>
+
+                    <textarea
+                        id="observaciones"
+                        name="observaciones"
+                        rows="3"
+                        placeholder="Observaciones adicionales..."
+                    ></textarea>
+                </div>
+
+            </div>
+
+            <div class="avisos-form-footer">
+                <p>
+                    El medicamento se registrará inicialmente como
+                    <strong>Pendiente</strong>.
+                </p>
+
+                <button type="submit" class="avisos-button-primary">
+                    Guardar medicamento
+                </button>
+            </div>
+
+        </form>
+
+    </section>
+
+    <!-- HISTORIAL DE MEDICAMENTOS -->
+    <section class="avisos-history">
+
+        <div class="avisos-section-heading">
+            <div>
+                <h2>Historial de medicamentos</h2>
+                <p>Consulta las dosis programadas y el estado de administración.</p>
+            </div>
+        </div>
+
+        <% if (medicamentos.length === 0) { %>
+
+            <div class="avisos-empty">
+                <h3>Aún no hay medicamentos registrados</h3>
+                <p>Cuando registres un medicamento, aparecerá aquí su historial.</p>
+            </div>
+
+        <% } else { %>
+
+            <div class="avisos-history-list">
+
+                <% medicamentos.forEach(medicamento => { %>
+
+                    <article class="aviso-card">
+
+                        <!-- ENCABEZADO DEL REGISTRO -->
+                        <div class="aviso-card-header">
+
+                            <div>
+                                <span class="aviso-card-label">MENOR</span>
+
+                                <h3>
+                                    <%= medicamento.nombre %>
+                                    <%= medicamento.apellidos %>
+                                </h3>
+
+                                <p class="aviso-tutor">
+                                    Registro de medicamento
+                                </p>
+                            </div>
+
+                            <span class="aviso-status <%= medicamento.estado === 'Administrado'
+                                ? 'aviso-status-done'
+                                : medicamento.estado === 'Omitido'
+                                    ? 'med-status-omitted'
+                                    : 'aviso-status-pending' %>">
+
+                                <%= medicamento.estado %>
+
+                            </span>
+
+                        </div>
+
+                        <!-- INFORMACIÓN DEL MEDICAMENTO -->
+                        <div class="aviso-card-details">
+
+                            <div class="aviso-detail">
+                                <span>Medicamento</span>
+                                <strong>
+                                    <%= medicamento.nombreMedicamento %>
+                                </strong>
+                            </div>
+
+                            <div class="aviso-detail">
+                                <span>Dosis indicada</span>
+                                <strong>
+                                    <%= medicamento.dosis %>
+                                </strong>
+                            </div>
+
+                            <div class="aviso-detail aviso-detail-full">
+                                <span>Fecha y hora programada</span>
+                                <strong>
+                                    <%= new Date(medicamento.fechaHora).toLocaleString('es-MX') %>
+                                </strong>
+                            </div>
+
+                            <div class="aviso-detail aviso-detail-full">
+                                <span>Indicaciones médicas</span>
+                                <p>
+                                    <%= medicamento.indicaciones || 'Sin indicaciones registradas' %>
+                                </p>
+                            </div>
+
+                            <div class="aviso-detail aviso-detail-full">
+                                <span>Observaciones</span>
+                                <p>
+                                    <%= medicamento.observaciones || 'Sin observaciones' %>
+                                </p>
+                            </div>
+
+                        </div>
+
+                        <!-- ESTADO DEL MEDICAMENTO -->
+
+                        <% if (medicamento.estado === 'Pendiente') { %>
+
+                            <div class="medicamento-pendiente">
+
+                                <div>
+                                    <strong>Administración pendiente</strong>
+                                    <p>
+                                        Este medicamento todavía no se ha registrado como administrado.
+                                    </p>
+                                </div>
+
+                                <form
+                                    action="/panel/enfermeria/medicamentos/<%= medicamento.idMedicamento %>/estado"
+                                    method="POST"
+                                    class="medicamento-update-form"
+                                >
+
+                                    <label for="estado-<%= medicamento.idMedicamento %>">
+                                        Registrar resultado
+                                    </label>
+
+                                    <select
+                                        id="estado-<%= medicamento.idMedicamento %>"
+                                        name="estado"
+                                        required
+                                    >
+                                        <option value="Administrado">
+                                            Administrado
+                                        </option>
+
+                                        <option value="Omitido">
+                                            Omitido
+                                        </option>
+                                    </select>
+
+                                    <button
+                                        type="submit"
+                                        class="avisos-button-primary"
+                                    >
+                                        Confirmar estado
+                                    </button>
+
+                                </form>
+
+                            </div>
+
+                        <% } else if (medicamento.estado === 'Administrado') { %>
+
+                            <div class="medicamento-final medicamento-final-admin">
+
+                                <span class="medicamento-final-icon">✓</span>
+
+                                <div>
+                                    <strong>Medicamento administrado</strong>
+                                    <p>
+                                        La administración quedó registrada correctamente.
+                                    </p>
+                                </div>
+
+                            </div>
+
+                        <% } else if (medicamento.estado === 'Omitido') { %>
+
+                            <div class="medicamento-final medicamento-final-omitido">
+
+                                <span class="medicamento-final-icon">!</span>
+
+                                <div>
+                                    <strong>Medicamento omitido</strong>
+                                    <p>
+                                        La administración quedó registrada como omitida.
+                                    </p>
+                                </div>
+
+                            </div>
+
+                        <% } %>
+
+                    </article>
+
+                <% }) %>
+
+            </div>
+
+        <% } %>
+
+    </section>
+
+    <footer class="avisos-footer">
+        Guardería Conejitos · Módulo de Enfermería
+    </footer>
+
+</main>
+
+</body>
+</html>

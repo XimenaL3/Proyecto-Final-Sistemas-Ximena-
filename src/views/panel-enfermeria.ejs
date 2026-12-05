@@ -1,0 +1,523 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title><%= titulo %> | Guardería Conejitos</title>
+
+    <link rel="stylesheet" href="/css/styles.css">
+
+    <style>
+        .nursing-dashboard {
+            min-height: 100vh;
+            background: #fff9fc;
+            color: #45536b;
+        }
+
+        .nursing-layout {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        .nursing-sidebar {
+            width: 250px;
+            min-width: 250px;
+            background: #f4eaf2;
+            padding: 30px 20px;
+            display: flex;
+            flex-direction: column;
+            border-right: 1px solid #eadce8;
+        }
+
+        .nursing-brand {
+            text-align: center;
+            margin-bottom: 45px;
+        }
+
+        .nursing-brand img {
+            width: 90px;
+            height: 90px;
+            object-fit: contain;
+        }
+
+        .nursing-brand h2 {
+            font-size: 20px;
+            margin: 12px 0 5px;
+            color: #635274;
+        }
+
+        .nursing-brand p {
+            font-size: 12px;
+            color: #897c95;
+        }
+
+        .nursing-nav {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .nursing-nav a {
+            text-decoration: none;
+            color: #665a75;
+            padding: 13px 15px;
+            border-radius: 12px;
+            font-size: 14px;
+            transition: .2s;
+        }
+
+        .nursing-nav a:hover,
+        .nursing-nav a.active {
+            background: #e5d4e5;
+            color: #574467;
+            font-weight: 600;
+        }
+
+        .nursing-logout {
+            margin-top: auto;
+            padding-top: 35px;
+        }
+
+        .nursing-logout button {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #dfc8d9;
+            background: #fff9fc;
+            color: #765d76;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        .nursing-logout button:hover {
+            background: #eadce8;
+        }
+
+        .nursing-content {
+            flex: 1;
+            min-width: 0;
+            padding: 40px;
+        }
+
+        .nursing-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+            margin-bottom: 35px;
+        }
+
+        .nursing-header .eyebrow {
+            color: #a17c9e;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            margin-bottom: 10px;
+        }
+
+        .nursing-header h1 {
+            font-size: 30px;
+            color: #40516c;
+            margin: 0 0 8px;
+        }
+
+        .nursing-header p {
+            color: #8b8495;
+            margin: 0;
+        }
+
+        .nursing-date {
+            background: #f5eaf3;
+            color: #806986;
+            padding: 13px 18px;
+            border-radius: 12px;
+            font-size: 13px;
+            white-space: nowrap;
+        }
+
+        .nursing-welcome {
+            background: linear-gradient(120deg, #f1e4f0, #f9edf3);
+            border: 1px solid #eadce8;
+            border-radius: 18px;
+            padding: 28px 30px;
+            margin-bottom: 35px;
+        }
+
+        .nursing-welcome h2 {
+            color: #5d4c6e;
+            font-size: 22px;
+            margin: 0 0 10px;
+        }
+
+        .nursing-welcome p {
+            color: #85758c;
+            margin: 0;
+            line-height: 1.6;
+        }
+
+        .nursing-section-heading {
+            margin-bottom: 20px;
+        }
+
+        .nursing-section-heading h2 {
+            color: #45536b;
+            font-size: 21px;
+            margin: 0 0 7px;
+        }
+
+        .nursing-section-heading p {
+            color: #99909e;
+            font-size: 14px;
+            margin: 0;
+        }
+
+        .nursing-cards {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 20px;
+        }
+
+        .nursing-card {
+            background: #ffffff;
+            border: 1px solid #eee5ed;
+            border-radius: 16px;
+            padding: 25px;
+            box-shadow: 0 4px 15px rgba(90, 65, 90, .04);
+            display: flex;
+            flex-direction: column;
+            min-height: 190px;
+            transition: transform .2s, box-shadow .2s;
+        }
+
+        .nursing-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 22px rgba(90, 65, 90, .09);
+        }
+
+        .nursing-card-label {
+            display: inline-block;
+            width: fit-content;
+            padding: 6px 11px;
+            border-radius: 20px;
+            background: #f3eaf3;
+            color: #886e8d;
+            font-size: 11px;
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+
+        .nursing-card h3 {
+            color: #4b5870;
+            font-size: 18px;
+            margin: 0 0 10px;
+        }
+
+        .nursing-card p {
+            color: #928b99;
+            font-size: 13px;
+            line-height: 1.6;
+            margin: 0 0 22px;
+        }
+
+        .nursing-card a {
+            display: inline-block;
+            width: fit-content;
+            margin-top: auto;
+            text-decoration: none;
+            color: #826687;
+            font-weight: 600;
+            font-size: 13px;
+            border-bottom: 1px solid #d9c4d9;
+            padding-bottom: 4px;
+        }
+
+        .nursing-card a:hover {
+            color: #5c4566;
+        }
+
+        .nursing-card:nth-child(2) .nursing-card-label {
+            background: #eaf0fa;
+            color: #7185a8;
+        }
+
+        .nursing-card:nth-child(3) .nursing-card-label {
+            background: #fbece8;
+            color: #b47e72;
+        }
+
+        .nursing-card:nth-child(4) .nursing-card-label {
+            background: #eaf3ed;
+            color: #72927c;
+        }
+
+        .nursing-card:nth-child(5) .nursing-card-label {
+            background: #f8f0df;
+            color: #a18b5c;
+        }
+
+        .nursing-footer {
+            border-top: 1px solid #eee5ed;
+            margin-top: 45px;
+            padding-top: 20px;
+            display: flex;
+            justify-content: space-between;
+            color: #a49aa6;
+            font-size: 12px;
+        }
+
+        @media (max-width: 850px) {
+            .nursing-layout {
+                flex-direction: column;
+            }
+
+            .nursing-sidebar {
+                width: auto;
+                min-width: 0;
+            }
+
+            .nursing-nav {
+                display: grid;
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .nursing-content {
+                padding: 25px 18px;
+            }
+        }
+
+        @media (max-width: 550px) {
+            .nursing-cards {
+                grid-template-columns: 1fr;
+            }
+
+            .nursing-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .nursing-footer {
+                flex-direction: column;
+                gap: 8px;
+            }
+        }
+    </style>
+</head>
+
+<body class="nursing-dashboard">
+
+<div class="nursing-layout">
+
+    <!-- MENÚ LATERAL -->
+    <aside class="nursing-sidebar">
+
+        <div class="nursing-brand">
+            <img src="/img/logo.png" alt="Logo Guardería Conejitos">
+
+            <h2>Guardería Conejitos</h2>
+            <p>Sistema de gestión</p>
+        </div>
+
+        <nav class="nursing-nav">
+
+            <a href="/panel/enfermeria" class="active">
+                Panel principal
+            </a>
+
+            <a href="/panel/enfermeria/salud/nuevo">
+                Registro de síntomas
+            </a>
+
+            <a href="/panel/enfermeria/medicamentos">
+                Medicamentos
+            </a>
+
+            <a href="/panel/enfermeria/accidentes">
+                Accidentes
+            </a>
+
+            <a href="/panel/enfermeria/crecimiento">
+                Crecimiento
+            </a>
+
+            <a href="/panel/enfermeria/avisos">
+                Avisos médicos
+            </a>
+
+        </nav>
+
+        <div class="nursing-logout">
+
+            <form action="/logout" method="POST">
+                <button type="submit">
+                    Cerrar sesión
+                </button>
+            </form>
+
+        </div>
+
+    </aside>
+
+    <!-- CONTENIDO PRINCIPAL -->
+    <main class="nursing-content">
+
+        <header class="nursing-header">
+
+            <div>
+                <p class="eyebrow">MÓDULO DE ENFERMERÍA</p>
+
+                <h1>Panel de Enfermería</h1>
+
+                <p>
+                    Área de atención y seguimiento de la salud infantil.
+                </p>
+            </div>
+
+            <div class="nursing-date">
+                Atención y cuidado infantil
+            </div>
+
+        </header>
+
+        <!-- BIENVENIDA -->
+        <section class="nursing-welcome">
+
+            <h2>Bienvenida al área de Enfermería</h2>
+
+            <p>
+                Desde este espacio puedes gestionar los registros de salud,
+                dar seguimiento a los medicamentos, documentar accidentes
+                y supervisar el crecimiento y desarrollo de los menores.
+            </p>
+
+        </section>
+
+        <!-- MÓDULOS -->
+        <section>
+
+            <div class="nursing-section-heading">
+
+                <h2>Gestión de enfermería</h2>
+
+                <p>
+                    Selecciona el apartado que deseas consultar o administrar.
+                </p>
+
+            </div>
+
+            <div class="nursing-cards">
+
+                <article class="nursing-card">
+
+                    <span class="nursing-card-label">
+                        SALUD INFANTIL
+                    </span>
+
+                    <h3>Registro de síntomas</h3>
+
+                    <p>
+                        Registra síntomas, temperatura, observaciones
+                        y acciones realizadas durante la atención.
+                    </p>
+
+                    <a href="/panel/enfermeria/salud/nuevo">
+                        Registrar síntomas →
+                    </a>
+
+                </article>
+
+                <article class="nursing-card">
+
+                    <span class="nursing-card-label">
+                        TRATAMIENTOS
+                    </span>
+
+                    <h3>Control de medicamentos</h3>
+
+                    <p>
+                        Administra los medicamentos indicados y consulta
+                        su dosis, horario y estado de administración.
+                    </p>
+
+                    <a href="/panel/enfermeria/medicamentos">
+                        Administrar medicamentos →
+                    </a>
+
+                </article>
+
+                <article class="nursing-card">
+
+                    <span class="nursing-card-label">
+                        PRIMEROS AUXILIOS
+                    </span>
+
+                    <h3>Accidentes e incidentes</h3>
+
+                    <p>
+                        Documenta accidentes, acciones tomadas
+                        y seguimiento de cada situación.
+                    </p>
+
+                    <a href="/panel/enfermeria/accidentes">
+                        Registrar accidentes →
+                    </a>
+
+                </article>
+
+                <article class="nursing-card">
+
+                    <span class="nursing-card-label">
+                        DESARROLLO INFANTIL
+                    </span>
+
+                    <h3>Seguimiento de crecimiento</h3>
+
+                    <p>
+                        Registra y consulta las mediciones de peso,
+                        estatura y evolución de los menores.
+                    </p>
+
+                    <a href="/panel/enfermeria/crecimiento">
+                        Registrar crecimiento →
+                    </a>
+
+                </article>
+
+                <article class="nursing-card">
+
+                    <span class="nursing-card-label">
+                        COMUNICACIÓN
+                    </span>
+
+                    <h3>Avisos médicos</h3>
+
+                    <p>
+                        Registra comunicaciones con los tutores
+                        y consulta el seguimiento de cada aviso.
+                    </p>
+
+                    <a href="/panel/enfermeria/avisos">
+                        Administrar avisos médicos →
+                    </a>
+
+                </article>
+
+            </div>
+
+        </section>
+
+        <footer class="nursing-footer">
+
+            <span>Guardería Conejitos</span>
+
+            <span>Módulo de Enfermería</span>
+
+        </footer>
+
+    </main>
+
+</div>
+
+</body>
+</html>

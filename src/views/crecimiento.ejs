@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= titulo %> | Guardería Conejitos</title>
+    <link rel="stylesheet" href="/css/styles.css">
+</head>
+
+<body class="avisos-page">
+
+<main class="avisos-container">
+
+    <!-- ENCABEZADO -->
+    <header class="avisos-header">
+        <div>
+            <span class="avisos-eyebrow">MÓDULO DE ENFERMERÍA</span>
+            <h1>Seguimiento de crecimiento</h1>
+            <p>Registro y consulta del crecimiento y desarrollo de los menores.</p>
+        </div>
+
+        <a href="/panel/enfermeria" class="avisos-back">
+            Volver al panel
+        </a>
+    </header>
+
+    <!-- MENSAJE -->
+    <% if (mensaje) { %>
+        <div class="avisos-message">
+            <%= mensaje %>
+        </div>
+    <% } %>
+
+    <!-- RESUMEN -->
+    <section class="avisos-summary">
+
+        <article class="avisos-summary-card avisos-summary-pending">
+            <span>Menores disponibles</span>
+            <strong><%= menores.length %></strong>
+        </article>
+
+        <article class="avisos-summary-card avisos-summary-total">
+            <span>Mediciones registradas</span>
+            <strong><%= mediciones.length %></strong>
+        </article>
+
+        <article class="avisos-summary-card avisos-summary-done">
+            <span>Mediciones con observaciones</span>
+            <strong>
+                <%= mediciones.filter(m => m.observaciones && m.observaciones.trim() !== '').length %>
+            </strong>
+        </article>
+
+    </section>
+
+    <!-- FORMULARIO DE REGISTRO -->
+    <section class="avisos-panel">
+
+        <div class="avisos-section-heading">
+            <div>
+                <h2>Registrar nueva medición</h2>
+                <p>Ingresa los datos de peso y estatura del menor.</p>
+            </div>
+        </div>
+
+        <form
+            action="/panel/enfermeria/crecimiento/nuevo"
+            method="POST"
+            class="avisos-form"
+        >
+
+            <div class="avisos-form-grid">
+
+                <!-- MENOR -->
+                <div class="avisos-field avisos-field-full">
+                    <label for="idMenor">Seleccionar menor</label>
+
+                    <select id="idMenor" name="idMenor" required>
+                        <option value="">Selecciona un menor</option>
+
+                        <% menores.forEach(menor => { %>
+                            <option value="<%= menor.idMenor %>">
+                                <%= menor.nombre %> <%= menor.apellidos %>
+                            </option>
+                        <% }) %>
+                    </select>
+                </div>
+
+                <!-- FECHA -->
+                <div class="avisos-field avisos-field-full">
+                    <label for="fechaMedicion">Fecha de medición</label>
+
+                    <input
+                        type="date"
+                        id="fechaMedicion"
+                        name="fechaMedicion"
+                        required
+                    >
+                </div>
+
+                <!-- PESO -->
+                <div class="avisos-field">
+                    <label for="pesoKg">Peso (kg)</label>
+
+                    <input
+                        type="number"
+                        id="pesoKg"
+                        name="pesoKg"
+                        step="0.01"
+                        min="0.01"
+                        placeholder="Ejemplo: 12.50"
+                    >
+                </div>
+
+                <!-- ESTATURA -->
+                <div class="avisos-field">
+                    <label for="estaturaMetros">Estatura (metros)</label>
+
+                    <input
+                        type="number"
+                        id="estaturaMetros"
+                        name="estaturaMetros"
+                        step="0.01"
+                        min="0.30"
+                        max="1.50"
+                        placeholder="Ejemplo: 0.85"
+                    >
+
+                    <small>
+                        Registra la estatura en metros.
+                        Ejemplo: 0.85 para 85 centímetros.
+                    </small>
+                </div>
+
+                <!-- OBSERVACIONES -->
+                <div class="avisos-field avisos-field-full">
+                    <label for="observaciones">Observaciones</label>
+
+                    <textarea
+                        id="observaciones"
+                        name="observaciones"
+                        rows="4"
+                        placeholder="Anota observaciones relacionadas con la medición..."
+                    ></textarea>
+                </div>
+
+            </div>
+
+            <div class="avisos-form-footer">
+                <p>Debes registrar al menos el peso o la estatura.</p>
+
+                <button
+                    type="submit"
+                    class="avisos-button-primary"
+                >
+                    Guardar medición
+                </button>
+            </div>
+
+        </form>
+
+    </section>
+
+    <!-- HISTORIAL -->
+    <section class="avisos-history">
+
+        <div class="avisos-section-heading">
+            <div>
+                <h2>Historial de crecimiento</h2>
+                <p>Consulta las mediciones registradas de cada menor.</p>
+            </div>
+        </div>
+
+        <!-- FILTRO POR MENOR -->
+        <form
+            action="/panel/enfermeria/crecimiento"
+            method="GET"
+            class="avisos-form"
+        >
+
+            <div class="avisos-form-grid">
+
+                <div class="avisos-field avisos-field-full">
+                    <label for="filtroMenor">
+                        Consultar historial de un menor
+                    </label>
+
+                    <select id="filtroMenor" name="idMenor">
+
+                        <option value="">Todos los menores</option>
+
+                        <% menores.forEach(menor => { %>
+                            <option
+                                value="<%= menor.idMenor %>"
+                                <%= Number(idMenorSeleccionado) === Number(menor.idMenor) ? 'selected' : '' %>
+                            >
+                                <%= menor.nombre %> <%= menor.apellidos %>
+                            </option>
+                        <% }) %>
+
+                    </select>
+                </div>
+
+            </div>
+
+            <div class="avisos-form-footer">
+
+                <button
+                    type="submit"
+                    class="avisos-button-primary"
+                >
+                    Consultar historial
+                </button>
+
+                <a
+                    href="/panel/enfermeria/crecimiento"
+                    class="avisos-back"
+                >
+                    Mostrar todos
+                </a>
+
+            </div>
+
+        </form>
+
+        <!-- COMPARACIÓN DE LAS DOS ÚLTIMAS MEDICIONES -->
+        <%
+            const ultimasMediciones = idMenorSeleccionado
+                ? mediciones.slice(0, 2)
+                : [];
+
+            const puedeComparar = ultimasMediciones.length === 2;
+
+            const medicionActual = ultimasMediciones[0];
+            const medicionAnterior = ultimasMediciones[1];
+
+            const diferenciaPeso = puedeComparar &&
+                medicionActual.pesoKg !== null &&
+                medicionAnterior.pesoKg !== null
+                    ? Number(medicionActual.pesoKg) - Number(medicionAnterior.pesoKg)
+                    : null;
+
+            const diferenciaEstatura = puedeComparar &&
+                medicionActual.estaturaCm !== null &&
+                medicionAnterior.estaturaCm !== null
+                    ? (Number(medicionActual.estaturaCm) - Number(medicionAnterior.estaturaCm)) / 100
+                    : null;
+
+            const formatoFecha = fecha =>
+                new Date(fecha + 'T00:00:00').toLocaleDateString('es-MX');
+        %>
+
+        <% if (idMenorSeleccionado) { %>
+
+            <section class="avisos-panel">
+
+                <div class="avisos-section-heading">
+                    <div>
+                        <h2>Comparación de crecimiento</h2>
+                        <p>Comparación de las dos mediciones más recientes.</p>
+                    </div>
+                </div>
+
+                <% if (puedeComparar) { %>
+
+                    <article class="aviso-card">
+
+                        <div class="aviso-card-header">
+                            <div>
+                                <span class="aviso-card-label">MENOR</span>
+
+                                <h3>
+                                    <%= medicionActual.nombre %>
+                                    <%= medicionActual.apellidos %>
+                                </h3>
+
+                                <p class="aviso-tutor">
+                                    Actual: <%= formatoFecha(medicionActual.fechaMedicion) %>
+                                    · Anterior: <%= formatoFecha(medicionAnterior.fechaMedicion) %>
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="aviso-card-details">
+
+                            <!-- PESO ACTUAL -->
+                            <div class="aviso-detail">
+                                <span>Último peso</span>
+
+                                <strong>
+                                    <%= medicionActual.pesoKg !== null
+                                        ? medicionActual.pesoKg + ' kg'
+                                        : 'Sin registro' %>
+                                </strong>
+                            </div>
+
+                            <!-- PESO ANTERIOR -->
+                            <div class="aviso-detail">
+                                <span>Peso anterior</span>
+
+                                <strong>
+                                    <%= medicionAnterior.pesoKg !== null
+                                        ? medicionAnterior.pesoKg + ' kg'
+                                        : 'Sin registro' %>
+                                </strong>
+                            </div>
+
+                            <!-- DIFERENCIA DE PESO -->
+                            <div class="aviso-detail aviso-detail-full">
+                                <span>Cambio de peso</span>
+
+                                <strong>
+                                    <% if (diferenciaPeso !== null) { %>
+                                        <%= diferenciaPeso > 0 ? '+' : '' %><%= diferenciaPeso.toFixed(2) %> kg
+
+                                        (<%= diferenciaPeso > 0
+                                            ? 'Aumentó'
+                                            : diferenciaPeso < 0
+                                                ? 'Disminuyó'
+                                                : 'Sin cambio' %>)
+                                    <% } else { %>
+                                        No hay datos suficientes para comparar.
+                                    <% } %>
+                                </strong>
+                            </div>
+
+                            <!-- ESTATURA ACTUAL -->
+                            <div class="aviso-detail">
+                                <span>Última estatura</span>
+
+                                <strong>
+                                    <%= medicionActual.estaturaCm !== null
+                                        ? (Number(medicionActual.estaturaCm) / 100).toFixed(2) + ' m'
+                                        : 'Sin registro' %>
+                                </strong>
+                            </div>
+
+                            <!-- ESTATURA ANTERIOR -->
+                            <div class="aviso-detail">
+                                <span>Estatura anterior</span>
+
+                                <strong>
+                                    <%= medicionAnterior.estaturaCm !== null
+                                        ? (Number(medicionAnterior.estaturaCm) / 100).toFixed(2) + ' m'
+                                        : 'Sin registro' %>
+                                </strong>
+                            </div>
+
+                            <!-- DIFERENCIA DE ESTATURA -->
+                            <div class="aviso-detail aviso-detail-full">
+                                <span>Cambio de estatura</span>
+
+                                <strong>
+                                    <% if (diferenciaEstatura !== null) { %>
+                                        <%= diferenciaEstatura > 0 ? '+' : '' %><%= diferenciaEstatura.toFixed(2) %> m
+
+                                        (<%= diferenciaEstatura > 0
+                                            ? 'Aumentó'
+                                            : diferenciaEstatura < 0
+                                                ? 'Disminuyó'
+                                                : 'Sin cambio' %>)
+                                    <% } else { %>
+                                        No hay datos suficientes para comparar.
+                                    <% } %>
+                                </strong>
+                            </div>
+
+                        </div>
+
+                    </article>
+
+                    <p>
+                        Esta comparación muestra diferencias entre registros.
+                        No representa por sí sola una valoración médica.
+                    </p>
+
+                <% } else { %>
+
+                    <div class="avisos-empty">
+                        <h3>Se necesitan dos mediciones</h3>
+
+                        <p>
+                            Este menor todavía no cuenta con dos registros
+                            para realizar una comparación.
+                        </p>
+                    </div>
+
+                <% } %>
+
+            </section>
+
+        <% } %>
+
+        <!-- LISTADO DE MEDICIONES -->
+        <% if (mediciones.length === 0) { %>
+
+            <div class="avisos-empty">
+                <h3>Aún no hay mediciones registradas</h3>
+
+                <p>
+                    Cuando registres una medición, aparecerá aquí su historial.
+                </p>
+            </div>
+
+        <% } else { %>
+
+            <div class="avisos-history-list">
+
+                <% mediciones.forEach(medicion => { %>
+
+                    <article class="aviso-card">
+
+                        <!-- DATOS DEL MENOR -->
+                        <div class="aviso-card-header">
+
+                            <div>
+                                <span class="aviso-card-label">MENOR</span>
+
+                                <h3>
+                                    <%= medicion.nombre %>
+                                    <%= medicion.apellidos %>
+                                </h3>
+
+                                <p class="aviso-tutor">
+                                    Registro de crecimiento
+                                </p>
+                            </div>
+
+                            <span class="aviso-status aviso-status-done">
+                                Medición registrada
+                            </span>
+
+                        </div>
+
+                        <!-- DETALLES -->
+                        <div class="aviso-card-details">
+
+                            <div class="aviso-detail">
+                                <span>Fecha de medición</span>
+
+                                <strong>
+                                    <%= formatoFecha(medicion.fechaMedicion) %>
+                                </strong>
+                            </div>
+
+                            <div class="aviso-detail">
+                                <span>Peso</span>
+
+                                <strong>
+                                    <%= medicion.pesoKg !== null
+                                        ? medicion.pesoKg + ' kg'
+                                        : 'Sin registro' %>
+                                </strong>
+                            </div>
+
+                            <div class="aviso-detail">
+                                <span>Estatura</span>
+
+                                <strong>
+                                    <%= medicion.estaturaCm !== null
+                                        ? (Number(medicion.estaturaCm) / 100).toFixed(2) + ' m'
+                                        : 'Sin registro' %>
+                                </strong>
+                            </div>
+
+                            <div class="aviso-detail aviso-detail-full">
+                                <span>Observaciones</span>
+
+                                <p>
+                                    <%= medicion.observaciones || 'Sin observaciones registradas' %>
+                                </p>
+                            </div>
+
+                        </div>
+
+                    </article>
+
+                <% }) %>
+
+            </div>
+
+        <% } %>
+
+    </section>
+
+    <!-- PIE -->
+    <footer class="avisos-footer">
+        Guardería Conejitos · Módulo de Enfermería
+    </footer>
+
+</main>
+
+</body>
+</html>

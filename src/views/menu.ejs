@@ -19,19 +19,22 @@
 
             <nav class="sidebar-nav">
                 <a href="/menu" class="nav-link active">
-                    <span>🏠</span> Inicio
+                    <span></span> Inicio
                 </a>
                 <a href="/administracion" class="nav-link">
-                    <span>👧</span> Administración
+                    <span></span> Administración
                 </a>
+                <a href="/administracion/menus-semanales" class="nav-link">
+    <span></span> Menús semanales
+</a>
                 <a href="/recepcion" class="nav-link">
-                    <span>📋</span> Recepción
+                    <span></span> Recepción
                 </a>
                 <a href="/enfermeria" class="nav-link">
-                    <span>💚</span> Enfermería
+                    <span></span> Enfermería
                 </a>
                 <a href="/cuartos" class="nav-link">
-                    <span>🧸</span> Cuartos
+                    <span></span> Cuartos
                 </a>
             </nav>
 
@@ -43,10 +46,10 @@
             <header class="dashboard-header">
                 <div>
                     <p class="eyebrow">GUARDERÍA CONEJITOS</p>
-                    <h1>¡Hola, bienvenido! 🐰</h1>
-                    <p>Un lugar seguro para crecer felices.</p>
+                    <h1>¡Hola, bienvenido! </h1>
+                    <p>-----------------------------</p>
                 </div>
-                <div class="welcome-badge">💗 Mi guardería</div>
+                <div class="welcome-badge">Mi guardería</div>
             </header>
 
             <section class="welcome-banner">
@@ -54,24 +57,36 @@
                     <h2>¿Qué deseas hacer hoy?</h2>
                     <p>Selecciona el área que necesitas consultar.</p>
                 </div>
-                <span class="banner-decoration">🥕</span>
+                <span class="banner-decoration">--</span>
             </section>
 
             <section class="module-grid">
 
                 <a href="/administracion"
                    class="module-card card-yellow">
-                    <div class="module-icon">👧</div>
+                    <div class="module-icon">--</div>
                     <div>
                         <h2>Administración</h2>
                         <p>Menores, tutores y grupos.</p>
                         <span class="module-action">Entrar al módulo →</span>
                     </div>
                 </a>
+                <a href="/administracion/menus-semanales"
+   class="module-card card-yellow">
+
+    <div class="module-icon">--</div>
+
+    <div>
+        <h2>Menús semanales</h2>
+        <p>Programación de alimentos para cada grupo.</p>
+        <span class="module-action">Administrar menús →</span>
+    </div>
+
+</a>
 
                 <a href="/recepcion"
                    class="module-card card-pink">
-                    <div class="module-icon">📋</div>
+                    <div class="module-icon">--</div>
                     <div>
                         <h2>Recepción</h2>
                         <p>Entradas, salidas y observaciones.</p>
@@ -81,7 +96,7 @@
 
                 <a href="/enfermeria"
                    class="module-card card-green">
-                    <div class="module-icon">💚</div>
+                    <div class="module-icon">--</div>
                     <div>
                         <h2>Enfermería</h2>
                         <p>Salud, cuidados y seguimiento.</p>
@@ -91,7 +106,7 @@
 
                 <a href="/cuartos"
                    class="module-card card-purple">
-                    <div class="module-icon">🧸</div>
+                    <div class="module-icon">--</div>
                     <div>
                         <h2>Cuartos o salas</h2>
                         <p>Grupos, actividades y alimentación.</p>
@@ -101,9 +116,17 @@
 
             </section>
 
+
+<form action="/logout" method="POST" class="logout-form">
+    <button type="submit" class="logout-button">
+        Cerrar sesión
+    </button>
+</form>
+
+
             <footer class="dashboard-footer">
-                <span>🐰 Guardería Conejitos</span>
-                <span>Un lugar para crecer felices 💕</span>
+                <span> Guardería Conejitos</span>
+                <span>comentarios</span>
             </footer>
 
         </main>

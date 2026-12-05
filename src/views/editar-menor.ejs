@@ -1,0 +1,202 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title><%= titulo %> | Guardería Conejitos</title>
+    <link rel="stylesheet" href="/css/styles.css">
+</head>
+
+<body class="dashboard-page">
+<div class="dashboard-layout">
+
+    <aside class="sidebar">
+        <div class="sidebar-brand">
+            <img src="/img/logo.png" alt="Logo de Conejitos">
+            <p>Sistema de gestión</p>
+        </div>
+
+        <nav class="sidebar-nav">
+            <a href="/menu" class="nav-link">Inicio</a>
+            <a href="/administracion" class="nav-link active">Administración</a>
+            <a href="/recepcion" class="nav-link">Recepción</a>
+            <a href="/enfermeria" class="nav-link">Enfermería</a>
+            <a href="/cuartos" class="nav-link">Cuartos</a>
+        </nav>
+
+        <a href="/administracion" class="logout-link">
+            ← Volver a Administración
+        </a>
+    </aside>
+
+    <main class="dashboard-content">
+
+        <header class="dashboard-header">
+            <div>
+                <p class="eyebrow">MÓDULO DE ADMINISTRACIÓN</p>
+                <h1>Editar información del menor</h1>
+                <p>Actualiza los datos del registro seleccionado.</p>
+            </div>
+
+            <a href="/administracion/menores" class="button-secondary">
+                Volver al listado
+            </a>
+        </header>
+
+        <% if (mensaje) { %>
+            <div class="success-message">
+                <%= mensaje %>
+            </div>
+        <% } %>
+
+        <section class="form-card">
+
+            <div class="list-header">
+                <div>
+                    <h2>Información general</h2>
+                    <p>Expediente número: #<%= menor.idMenor %></p>
+                </div>
+            </div>
+
+            <form
+                action="/administracion/menores/<%= menor.idMenor %>/editar"
+                method="POST"
+            >
+
+                <div class="form-grid">
+
+                    <div class="field">
+                        <label for="nombre">Nombre(s)</label>
+                        <input
+                            type="text"
+                            id="nombre"
+                            name="nombre"
+                            value="<%= menor.nombre %>"
+                            required
+                        >
+                    </div>
+
+                    <div class="field">
+                        <label for="apellidos">Apellidos</label>
+                        <input
+                            type="text"
+                            id="apellidos"
+                            name="apellidos"
+                            value="<%= menor.apellidos %>"
+                            required
+                        >
+                    </div>
+
+                    <div class="field">
+                        <label for="fechaNacimiento">Fecha de nacimiento</label>
+                        <input
+                            type="date"
+                            id="fechaNacimiento"
+                            name="fechaNacimiento"
+                            value="<%= menor.fechaNacimiento %>"
+                            required
+                        >
+                    </div>
+
+                    <div class="field">
+                        <label for="sexo">Sexo</label>
+                        <select id="sexo" name="sexo" required>
+                            <option
+                                value="Masculino"
+                                <%= menor.sexo === 'Masculino' ? 'selected' : '' %>
+                            >
+                                Masculino
+                            </option>
+
+                            <option
+                                value="Femenino"
+                                <%= menor.sexo === 'Femenino' ? 'selected' : '' %>
+                            >
+                                Femenino
+                            </option>
+                        </select>
+                    </div>
+
+                    <div class="field">
+                        <label for="fechaIngreso">Fecha de ingreso</label>
+                        <input
+                            type="date"
+                            id="fechaIngreso"
+                            name="fechaIngreso"
+                            value="<%= menor.fechaIngreso %>"
+                            required
+                        >
+                    </div>
+
+                    <div class="field">
+                        <label for="idGrupo">Grupo asignado</label>
+                        <select id="idGrupo" name="idGrupo" required>
+                            <% grupos.forEach(grupo => { %>
+                                <option
+                                    value="<%= grupo.idGrupo %>"
+                                    <%= Number(menor.idGrupo) === Number(grupo.idGrupo) ? 'selected' : '' %>
+                                >
+                                    <%= grupo.nombreGrupo %>
+                                    ( <%= grupo.edadMinimaMeses %> a
+                                    <%= grupo.edadMaximaMeses %> meses )
+                                </option>
+                            <% }) %>
+                        </select>
+                    </div>
+
+                    <div class="field">
+                        <label for="estado">Estado del menor</label>
+                        <select id="estado" name="estado" required>
+                            <option
+                                value="Activo"
+                                <%= menor.estado === 'Activo' ? 'selected' : '' %>
+                            >
+                                Activo
+                            </option>
+
+                            <option
+                                value="Baja"
+                                <%= menor.estado === 'Baja' ? 'selected' : '' %>
+                            >
+                                Baja
+                            </option>
+                        </select>
+                    </div>
+
+                    <div class="field">
+                        <label for="observaciones">Observaciones</label>
+                        <textarea
+                            id="observaciones"
+                            name="observaciones"
+                            rows="4"
+                        ><%= menor.observaciones || '' %></textarea>
+                    </div>
+
+                </div>
+
+                <div class="form-actions">
+                    <a
+                        href="/administracion/menores"
+                        class="button-secondary"
+                    >
+                        Cancelar
+                    </a>
+
+                    <button type="submit" class="button-primary">
+                        Guardar cambios
+                    </button>
+                </div>
+
+            </form>
+        </section>
+
+        <footer class="dashboard-footer">
+            <span>Guardería Conejitos</span>
+            <span>Sistema de administración</span>
+        </footer>
+
+    </main>
+</div>
+</body>
+</html>

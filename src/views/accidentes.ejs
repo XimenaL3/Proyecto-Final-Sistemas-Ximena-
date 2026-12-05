@@ -1,0 +1,334 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= titulo %> | Guardería Conejitos</title>
+    <link rel="stylesheet" href="/css/styles.css">
+</head>
+
+<body class="avisos-page">
+
+<main class="avisos-container">
+
+    <!-- ENCABEZADO -->
+    <header class="avisos-header">
+        <div>
+            <span class="avisos-eyebrow">MÓDULO DE ENFERMERÍA</span>
+            <h1>Accidentes y primeros auxilios</h1>
+            <p>Registro y seguimiento de incidentes de salud de los menores.</p>
+        </div>
+
+        <a href="/panel/enfermeria" class="avisos-back">
+            Volver al panel
+        </a>
+    </header>
+
+    <!-- MENSAJES -->
+    <% if (mensaje) { %>
+        <div class="avisos-message">
+            <%= mensaje %>
+        </div>
+    <% } %>
+
+    <!-- RESUMEN -->
+    <section class="avisos-summary">
+
+        <article class="avisos-summary-card avisos-summary-pending">
+            <span>Accidentes abiertos</span>
+            <strong>
+                <%= incidentes.filter(i => i.estado === 'Abierta').length %>
+            </strong>
+        </article>
+
+        <article class="avisos-summary-card avisos-summary-total">
+            <span>En seguimiento</span>
+            <strong>
+                <%= incidentes.filter(i => i.estado === 'En seguimiento').length %>
+            </strong>
+        </article>
+
+        <article class="avisos-summary-card avisos-summary-done">
+            <span>Casos cerrados</span>
+            <strong>
+                <%= incidentes.filter(i => i.estado === 'Cerrada').length %>
+            </strong>
+        </article>
+
+    </section>
+
+    <!-- REGISTRO DE ACCIDENTES -->
+    <section class="avisos-panel">
+
+        <div class="avisos-section-heading">
+            <div>
+                <h2>Registrar accidente</h2>
+                <p>Documenta lo ocurrido y la atención proporcionada al menor.</p>
+            </div>
+        </div>
+
+        <form
+            action="/panel/enfermeria/accidentes/nuevo"
+            method="POST"
+            class="avisos-form"
+        >
+
+            <div class="avisos-form-grid">
+
+                <div class="avisos-field avisos-field-full">
+                    <label for="idMenor">Seleccionar menor</label>
+
+                    <select id="idMenor" name="idMenor" required>
+                        <option value="">Selecciona un menor</option>
+
+                        <% menores.forEach(menor => { %>
+                            <option value="<%= menor.idMenor %>">
+                                <%= menor.nombre %> <%= menor.apellidos %>
+                            </option>
+                        <% }) %>
+
+                    </select>
+                </div>
+
+                <div class="avisos-field avisos-field-full">
+                    <label for="fechaHora">Fecha y hora del accidente</label>
+
+                    <input
+                        type="datetime-local"
+                        id="fechaHora"
+                        name="fechaHora"
+                        required
+                    >
+                </div>
+
+                <div class="avisos-field avisos-field-full">
+                    <label for="descripcion">Descripción del accidente</label>
+
+                    <textarea
+                        id="descripcion"
+                        name="descripcion"
+                        rows="5"
+                        required
+                        placeholder="Describe qué ocurrió, dónde sucedió y en qué circunstancias..."
+                    ></textarea>
+                </div>
+
+                <div class="avisos-field avisos-field-full">
+                    <label for="accionesTomadas">
+                        Atención y acciones realizadas
+                    </label>
+
+                    <textarea
+                        id="accionesTomadas"
+                        name="accionesTomadas"
+                        rows="4"
+                        placeholder="Describe los primeros auxilios y la atención proporcionada..."
+                    ></textarea>
+                </div>
+
+                <div class="avisos-field avisos-field-full">
+                    <label for="seguimiento">Seguimiento requerido</label>
+
+                    <textarea
+                        id="seguimiento"
+                        name="seguimiento"
+                        rows="3"
+                        placeholder="Anota las observaciones o acciones posteriores..."
+                    ></textarea>
+                </div>
+
+            </div>
+
+            <div class="avisos-form-footer">
+                <p>Verifica la información antes de guardar el accidente.</p>
+
+                <button type="submit" class="avisos-button-primary">
+                    Guardar accidente
+                </button>
+            </div>
+
+        </form>
+
+    </section>
+
+    <!-- HISTORIAL -->
+    <section class="avisos-history">
+
+        <div class="avisos-section-heading">
+            <div>
+                <h2>Historial de accidentes</h2>
+                <p>Consulta los incidentes registrados y su seguimiento.</p>
+            </div>
+        </div>
+
+        <% if (incidentes.length === 0) { %>
+
+            <div class="avisos-empty">
+                <h3>Aún no hay accidentes registrados</h3>
+                <p>
+                    Los accidentes registrados aparecerán aquí para su consulta.
+                </p>
+            </div>
+
+        <% } else { %>
+
+            <div class="avisos-history-list">
+
+                <% incidentes.forEach(incidente => { %>
+
+                    <article class="aviso-card">
+
+                        <!-- ENCABEZADO DE LA TARJETA -->
+                        <div class="aviso-card-header">
+
+                            <div>
+                                <span class="aviso-card-label">MENOR</span>
+
+                                <h3>
+                                    <%= incidente.nombre %>
+                                    <%= incidente.apellidos %>
+                                </h3>
+
+                                <p class="aviso-tutor">
+                                    Registro de accidente
+                                </p>
+                            </div>
+
+                            <span class="aviso-status <%= incidente.estado === 'Cerrada' ? 'aviso-status-done' : (incidente.estado === 'En seguimiento' ? 'accidente-status-followup' : 'aviso-status-pending') %>">
+                                <%= incidente.estado %>
+                            </span>
+
+                        </div>
+
+                        <!-- INFORMACIÓN DEL ACCIDENTE -->
+                        <div class="aviso-card-details">
+
+                            <div class="aviso-detail aviso-detail-full">
+                                <span>Fecha y hora del accidente</span>
+                                <strong>
+                                    <%= new Date(incidente.fechaHora).toLocaleString('es-MX') %>
+                                </strong>
+                            </div>
+
+                            <div class="aviso-detail aviso-detail-full">
+                                <span>Descripción del accidente</span>
+                                <p><%= incidente.descripcion %></p>
+                            </div>
+
+                            <div class="aviso-detail aviso-detail-full">
+                                <span>Atención proporcionada</span>
+                                <p>
+                                    <%= incidente.accionesTomadas || 'Sin información registrada' %>
+                                </p>
+                            </div>
+
+                            <div class="aviso-detail aviso-detail-full">
+                                <span>Seguimiento</span>
+                                <p>
+                                    <%= incidente.seguimiento || 'Sin seguimiento registrado' %>
+                                </p>
+                            </div>
+
+                        </div>
+
+                        <!-- ESTADO CERRADO -->
+                        <% if (incidente.estado === 'Cerrada') { %>
+
+                            <div class="medicamento-final medicamento-final-admin">
+                                <span class="medicamento-final-icon">✓</span>
+
+                                <div>
+                                    <strong>Incidente cerrado</strong>
+                                    <p>
+                                        El seguimiento de este incidente está finalizado.
+                                    </p>
+                                </div>
+                            </div>
+
+                        <% } else { %>
+
+                            <!-- ESTADO ABIERTO O EN SEGUIMIENTO -->
+                            <div class="accidente-followup-box">
+
+                                <strong>
+                                    <%= incidente.estado === 'En seguimiento'
+                                        ? 'Incidente en seguimiento'
+                                        : 'Incidente abierto' %>
+                                </strong>
+
+                                <p>
+                                    <%= incidente.estado === 'En seguimiento'
+                                        ? 'Este caso requiere atención o revisión posterior.'
+                                        : 'Este caso todavía necesita seguimiento.' %>
+                                </p>
+
+                                <!-- FORMULARIO PARA ACTUALIZAR ESTADO -->
+                                <form
+                                    action="/panel/enfermeria/accidentes/<%= incidente.idIncidencia %>/estado"
+                                    method="POST"
+                                    class="medicamento-update-form"
+                                >
+
+                                    <label for="estado-accidente-<%= incidente.idIncidencia %>">
+                                        Actualizar estado del incidente
+                                    </label>
+
+                                    <select
+                                        id="estado-accidente-<%= incidente.idIncidencia %>"
+                                        name="estado"
+                                        required
+                                    >
+
+                                        <option
+                                            value="Abierta"
+                                            <%= incidente.estado === 'Abierta' ? 'selected' : '' %>
+                                        >
+                                            Abierta
+                                        </option>
+
+                                        <option
+                                            value="En seguimiento"
+                                            <%= incidente.estado === 'En seguimiento' ? 'selected' : '' %>
+                                        >
+                                            En seguimiento
+                                        </option>
+
+                                        <option value="Cerrada">
+                                            Cerrada
+                                        </option>
+
+                                    </select>
+
+                                    <button
+                                        type="submit"
+                                        class="avisos-button-primary"
+                                    >
+                                        Actualizar estado
+                                    </button>
+
+                                </form>
+
+                            </div>
+
+                        <% } %>
+
+                    </article>
+
+                <% }) %>
+
+            </div>
+
+        <% } %>
+
+    </section>
+
+    <!-- PIE DE PÁGINA -->
+    <footer class="avisos-footer">
+        Guardería Conejitos · Módulo de Enfermería
+    </footer>
+
+</main>
+
+</body>
+</html>

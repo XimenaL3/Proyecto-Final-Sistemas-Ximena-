@@ -1,0 +1,323 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= titulo %> | Guardería Conejitos</title>
+    <link rel="stylesheet" href="/css/styles.css">
+</head>
+
+<body class="avisos-page">
+
+<main class="avisos-container">
+
+    <!-- ENCABEZADO -->
+    <header class="avisos-header">
+        <div>
+            <span class="avisos-eyebrow">MÓDULO DE ENFERMERÍA</span>
+            <h1>Registro de síntomas</h1>
+            <p>Registra y consulta el historial de salud de los menores.</p>
+        </div>
+
+        <a href="/panel/enfermeria" class="avisos-back">
+            Volver al panel
+        </a>
+    </header>
+
+    <!-- MENSAJES -->
+    <% if (mensaje) { %>
+        <div class="avisos-message">
+            <%= mensaje %>
+        </div>
+    <% } %>
+
+    <% if (error) { %>
+        <div class="avisos-error">
+            <%= error %>
+        </div>
+    <% } %>
+
+    <!-- FORMULARIO -->
+    <section class="avisos-panel">
+
+        <div class="avisos-section-heading">
+            <div>
+                <h2>Nuevo registro de síntomas</h2>
+                <p>Completa la información sobre el estado de salud del menor.</p>
+            </div>
+        </div>
+
+        <form
+            action="/panel/enfermeria/salud/nuevo"
+            method="POST"
+            class="avisos-form"
+        >
+
+            <div class="avisos-form-grid">
+
+                <div class="avisos-field avisos-field-full">
+                    <label for="idMenor">Seleccionar menor</label>
+
+                    <select id="idMenor" name="idMenor" required>
+                        <option value="">Selecciona un menor</option>
+
+                        <% menores.forEach(menor => { %>
+                            <option value="<%= menor.idMenor %>">
+                                <%= menor.nombre %> <%= menor.apellidos %>
+                            </option>
+                        <% }) %>
+                    </select>
+                </div>
+
+                <div class="avisos-field avisos-field-full">
+                    <label for="descripcion">Descripción de los síntomas</label>
+
+                    <textarea
+                        id="descripcion"
+                        name="descripcion"
+                        rows="5"
+                        placeholder="Describe los síntomas observados en el menor..."
+                        required
+                    ></textarea>
+                </div>
+
+                <div class="avisos-field">
+                    <label for="temperatura">Temperatura (°C)</label>
+
+                    <input
+                        type="number"
+                        id="temperatura"
+                        name="temperatura"
+                        step="0.1"
+                        min="30"
+                        max="45"
+                        placeholder="Ejemplo: 36.5"
+                    >
+
+                    <small class="salud-help">
+                        Campo opcional. Registra la temperatura en grados Celsius.
+                    </small>
+                </div>
+
+                <div class="avisos-field">
+                    <label>Seguimiento del registro</label>
+
+                    <label class="salud-checkbox-card" for="requiereSeguimiento">
+                        <input
+                            type="checkbox"
+                            id="requiereSeguimiento"
+                            name="requiereSeguimiento"
+                            value="1"
+                        >
+
+                        <span>
+                            <strong>Requiere seguimiento</strong>
+                            <small>Este registro necesita atención posterior.</small>
+                        </span>
+                    </label>
+                </div>
+
+                <div class="avisos-field avisos-field-full">
+                    <label for="accionesTomadas">Acciones tomadas</label>
+
+                    <textarea
+                        id="accionesTomadas"
+                        name="accionesTomadas"
+                        rows="4"
+                        placeholder="Describe la atención proporcionada al menor..."
+                    ></textarea>
+                </div>
+
+            </div>
+
+            <div class="avisos-form-footer">
+                <p>Verifica que la información sea correcta antes de guardar.</p>
+
+                <button type="submit" class="avisos-button-primary">
+                    Guardar registro
+                </button>
+            </div>
+
+        </form>
+    </section>
+
+    <!-- HISTORIAL DE SÍNTOMAS -->
+    <section class="avisos-history">
+
+        <div class="avisos-section-heading">
+            <div>
+                <h2>Historial de síntomas</h2>
+                <p>Consulta los registros de salud realizados a los menores.</p>
+            </div>
+        </div>
+
+        <!-- RESUMEN -->
+        <section class="avisos-summary">
+
+            <article class="avisos-summary-card avisos-summary-total">
+                <span>Registros encontrados</span>
+                <strong><%= registros.length %></strong>
+            </article>
+
+            <article class="avisos-summary-card avisos-summary-pending">
+                <span>Requieren seguimiento</span>
+                <strong>
+                    <%= registros.filter(r => Number(r.requiereSeguimiento) === 1).length %>
+                </strong>
+            </article>
+
+            <article class="avisos-summary-card avisos-summary-done">
+                <span>Con temperatura registrada</span>
+                <strong>
+                    <%= registros.filter(r => r.temperatura !== null).length %>
+                </strong>
+            </article>
+
+        </section>
+
+        <!-- FILTRO -->
+        <form
+            action="/panel/enfermeria/salud/nuevo"
+            method="GET"
+            class="avisos-form"
+        >
+
+            <div class="avisos-form-grid">
+
+                <div class="avisos-field avisos-field-full">
+                    <label for="filtroMenor">Filtrar historial por menor</label>
+
+                    <select id="filtroMenor" name="idMenor">
+
+                        <option value="">Todos los menores</option>
+
+                        <% menores.forEach(menor => { %>
+                            <option
+                                value="<%= menor.idMenor %>"
+                                <%= Number(idMenorSeleccionado) === Number(menor.idMenor) ? 'selected' : '' %>
+                            >
+                                <%= menor.nombre %> <%= menor.apellidos %>
+                            </option>
+                        <% }) %>
+
+                    </select>
+                </div>
+
+            </div>
+
+            <div class="avisos-form-footer">
+
+                <button type="submit" class="avisos-button-primary">
+                    Consultar historial
+                </button>
+
+                <a
+                    href="/panel/enfermeria/salud/nuevo"
+                    class="avisos-back"
+                >
+                    Mostrar todos
+                </a>
+
+            </div>
+
+        </form>
+
+        <!-- LISTADO -->
+        <% if (registros.length === 0) { %>
+
+            <div class="avisos-empty">
+                <h3>No hay registros de síntomas</h3>
+                <p>
+                    Los registros que se realicen aparecerán aquí
+                    para su consulta posterior.
+                </p>
+            </div>
+
+        <% } else { %>
+
+            <div class="avisos-history-list">
+
+                <% registros.forEach(registro => { %>
+
+                    <article class="aviso-card">
+
+                        <!-- ENCABEZADO DEL REGISTRO -->
+                        <div class="aviso-card-header">
+
+                            <div>
+                                <span class="aviso-card-label">MENOR</span>
+
+                                <h3>
+                                    <%= registro.nombre %>
+                                    <%= registro.apellidos %>
+                                </h3>
+
+                                <p class="aviso-tutor">
+                                    Registro realizado por:
+                                    <%= registro.nombreUsuario || 'Usuario del sistema' %>
+                                </p>
+                            </div>
+
+                            <% if (Number(registro.requiereSeguimiento) === 1) { %>
+                                <span class="aviso-status aviso-status-pending">
+                                    Requiere seguimiento
+                                </span>
+                            <% } else { %>
+                                <span class="aviso-status aviso-status-done">
+                                    Sin seguimiento pendiente
+                                </span>
+                            <% } %>
+
+                        </div>
+
+                        <!-- INFORMACIÓN -->
+                        <div class="aviso-card-details">
+
+                            <div class="aviso-detail">
+                                <span>Fecha y hora</span>
+                                <strong><%= registro.fechaHora %></strong>
+                            </div>
+
+                            <div class="aviso-detail">
+                                <span>Temperatura</span>
+                                <strong>
+                                    <%= registro.temperatura !== null
+                                        ? registro.temperatura + ' °C'
+                                        : 'Sin registro' %>
+                                </strong>
+                            </div>
+
+                            <div class="aviso-detail aviso-detail-full">
+                                <span>Descripción de los síntomas</span>
+                                <p><%= registro.descripcion %></p>
+                            </div>
+
+                            <div class="aviso-detail aviso-detail-full">
+                                <span>Acciones tomadas</span>
+                                <p>
+                                    <%= registro.accionesTomadas || 'Sin acciones registradas' %>
+                                </p>
+                            </div>
+
+                        </div>
+
+                    </article>
+
+                <% }) %>
+
+            </div>
+
+        <% } %>
+
+    </section>
+
+    <!-- PIE -->
+    <footer class="avisos-footer">
+        Guardería Conejitos · Módulo de Enfermería
+    </footer>
+
+</main>
+
+</body>
+</html>

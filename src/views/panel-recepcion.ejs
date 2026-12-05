@@ -1,0 +1,330 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= titulo %> | Guardería Conejitos</title>
+    <link rel="stylesheet" href="/css/styles.css">
+    <style>
+        .recepcion-page{min-height:100vh;margin:0;padding:30px 16px;background:linear-gradient(135deg,#fff7fb,#f5f1ff 55%,#eef7ff);color:#51465b}
+        .recepcion-container{width:min(1180px,100%);margin:auto}
+        .recepcion-header,.recepcion-section{background:#fff;border:1px solid #eee2f0;border-radius:20px;padding:24px;margin:0 0 22px;box-shadow:0 7px 22px #785b8210}
+        .recepcion-header h1{margin:0 0 8px;color:#875b83}
+        .recepcion-header p,.recepcion-help{color:#82768a;margin:0;line-height:1.55}
+        .recepcion-nav{display:flex;flex-wrap:wrap;gap:9px;margin:18px 0 22px}
+        .recepcion-nav a{padding:9px 13px;border-radius:11px;background:#f5edf7;color:#795d89;text-decoration:none;font-weight:700;font-size:.9rem}
+        .recepcion-section h2{margin:0 0 8px;color:#795d89;font-size:1.3rem}
+        .recepcion-section h3{color:#795d89}
+        .recepcion-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
+        .recepcion-card{padding:17px;border:1px solid #eee3f0;border-radius:15px;background:#fffafd}
+        .recepcion-card h3{margin:0 0 9px;font-size:1.05rem}
+        .recepcion-card p{margin:6px 0;line-height:1.45;color:#756a7c}
+        .recepcion-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px 16px;margin-top:17px}
+        .recepcion-field{display:flex;flex-direction:column;gap:6px}
+        .recepcion-full{grid-column:1/-1}
+        .recepcion-page label{font-weight:650;color:#66566f;font-size:.92rem}
+        .recepcion-page input,.recepcion-page select,.recepcion-page textarea{box-sizing:border-box;width:100%;padding:10px 12px;border:1px solid #e4d8e8;border-radius:11px;background:#fff;color:#51465b;font:inherit}
+        .recepcion-page textarea{min-height:76px;resize:vertical}
+        .recepcion-page input:focus,.recepcion-page select:focus,.recepcion-page textarea:focus{outline:2px solid #e8d4e8;border-color:#bd91bd}
+        .recepcion-btn{border:0;border-radius:11px;padding:11px 17px;background:#bd91b7;color:#fff;font-weight:700;font:inherit;cursor:pointer}
+        .recepcion-btn:hover{background:#a978a4}
+        .recepcion-btn-small{padding:8px 12px;font-size:.88rem}
+        .recepcion-muted{color:#8a7e91;font-size:.9rem}
+        .recepcion-empty{padding:15px;border:1px dashed #decfe3;border-radius:12px;background:#fdfaff;color:#897d90;text-align:center}
+        .recepcion-pill{display:inline-block;padding:5px 10px;border-radius:99px;background:#f5eaf5;color:#865f86;font-size:.83rem;font-weight:700}
+        .recepcion-pill-ok{background:#eaf5ee;color:#527d61}
+        .recepcion-message{padding:12px 15px;margin:0 0 18px;border-radius:12px;background:#eef8f0;color:#477451}
+        .recepcion-inline{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:12px}
+        .recepcion-separator{border:0;border-top:1px solid #eee5f0;margin:18px 0}
+        .recepcion-checklist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:16px}
+        .recepcion-check-item{display:flex;align-items:center;gap:12px;padding:13px 15px;border:1px solid #eee3f0;border-radius:13px;background:#fffafd}
+        .recepcion-check-item input[type="checkbox"]{width:22px;height:22px;min-width:22px;accent-color:#a978a4;cursor:pointer}
+        .recepcion-check-item label{cursor:pointer;flex:1}
+        .recepcion-check-status{font-size:.82rem;color:#527d61;font-weight:700}
+        .recepcion-check-help{margin-top:12px;color:#82768a;font-size:.9rem}
+        @media(max-width:720px){.recepcion-checklist{grid-template-columns:1fr}}
+        .recepcion-logout{text-align:center;margin:26px 0}
+        .recepcion-logout button{padding:10px 20px;border:1px solid #d9bfd9;border-radius:11px;background:#fff;color:#916b8d;font:inherit;font-weight:700;cursor:pointer}
+        @media(max-width:720px){.recepcion-page{padding:18px 10px}.recepcion-header,.recepcion-section{padding:18px 14px}.recepcion-grid,.recepcion-form,.recepcion-inline{grid-template-columns:1fr}.recepcion-full{grid-column:auto}.recepcion-btn{width:100%}}
+    </style>
+</head>
+<body class="recepcion-page">
+<main class="recepcion-container">
+    <header class="recepcion-header">
+        <h1>Panel de Recepción</h1>
+        <p>Control de asistencia, personas autorizadas y materiales de los menores.</p>
+        <p class="recepcion-muted">Sesión: <%= (typeof nombreResponsable !== 'undefined' && nombreResponsable) ? nombreResponsable : '' %></p>
+    </header>
+
+    <% if (mensaje) { %>
+        <div class="recepcion-message">
+            <% if (mensaje === 'entrada-registrada') { %>Entrada registrada correctamente.
+            <% } else if (mensaje === 'salida-registrada') { %>Salida registrada y persona autorizada verificada.
+            <% } else if (mensaje === 'ya-dentro') { %>Este menor ya tiene una entrada abierta.
+            <% } else if (mensaje === 'persona-registrada') { %>Persona autorizada registrada correctamente.
+            <% } else if (mensaje === 'persona-desactivada') { %>La autorización fue desactivada.
+            <% } else { %>Operación completada.
+            <% } %>
+        </div>
+    <% } %>
+
+    <nav class="recepcion-nav">
+        <a href="#entradas-salidas">Entradas y salidas</a>
+        <a href="#personas-autorizadas">Personas autorizadas</a>
+        <a href="#materiales">Materiales</a>
+        <a href="#avisos-materiales">Avisos</a>
+    </nav>
+
+    <!-- ENTRADAS Y SALIDAS -->
+    <section class="recepcion-section" id="entradas-salidas">
+        <h2>Entradas y salidas</h2>
+        <p class="recepcion-help">Marca la casilla del menor para registrar su entrada inmediatamente. La hora y el usuario de recepción se guardan automáticamente.</p>
+
+        <% if (menores.length === 0) { %>
+            <div class="recepcion-empty">No hay menores activos para registrar.</div>
+        <% } else { %>
+            <div class="recepcion-checklist">
+                <% menores.forEach(menor => { 
+                    const yaDentro = menoresDentro.some(registro => Number(registro.idMenor) === Number(menor.idMenor));
+                %>
+                    <div class="recepcion-check-item">
+                        <% if (yaDentro) { %>
+                            <input type="checkbox" checked disabled aria-label="Menor ya ingresó">
+                            <label><%= menor.nombre %> <%= menor.apellidos %></label>
+                            <span class="recepcion-check-status">Ya ingresó</span>
+                        <% } else { %>
+                            <form action="/recepcion/entradas/registrar" method="POST" style="display:contents">
+                                <input type="hidden" name="idMenor" value="<%= menor.idMenor %>">
+                                <input type="checkbox" id="entrada-<%= menor.idMenor %>" aria-label="Registrar entrada de <%= menor.nombre %> <%= menor.apellidos %>" onchange="if(this.checked){this.form.submit();}">
+                                <label for="entrada-<%= menor.idMenor %>"><%= menor.nombre %> <%= menor.apellidos %></label>
+                            </form>
+                        <% } %>
+                    </div>
+                <% }) %>
+            </div>
+        <% } %>
+        <p class="recepcion-check-help">Si aparece «Ya ingresó», no es necesario volver a marcarlo.</p>
+
+        <hr class="recepcion-separator">
+        <h3>Menores que se encuentran dentro</h3>
+        <% if (menoresDentro.length === 0) { %>
+            <div class="recepcion-empty">No hay menores con entrada pendiente de salida.</div>
+        <% } else { %>
+            <div class="recepcion-grid">
+                <% menoresDentro.forEach(registro => { %>
+                    <article class="recepcion-card">
+                        <h3><%= registro.nombre %> <%= registro.apellidos %></h3>
+                        <p><strong>Entrada:</strong> <%= new Date(registro.fechaHoraEntrada).toLocaleString('es-MX') %></p>
+                        <% if (registro.observacionesEntrada) { %><p><strong>Observaciones:</strong> <%= registro.observacionesEntrada %></p><% } %>
+                        <form action="/recepcion/salidas/registrar/<%= registro.idRegistro %>" method="POST" class="recepcion-form">
+                            <div class="recepcion-field recepcion-full">
+                                <label for="autorizada-<%= registro.idRegistro %>">Persona autorizada que recoge</label>
+                                <select name="idPersonaAutorizada" id="autorizada-<%= registro.idRegistro %>" required>
+                                    <option value="">Selecciona a la persona</option>
+                                    <% personasAutorizadas.filter(p => Number(p.idMenor) === Number(registro.idMenor)).forEach(persona => { %>
+                                        <option value="<%= persona.idPersonaAutorizada %>"><%= persona.nombre %> <%= persona.apellidos %> — <%= persona.parentesco %></option>
+                                    <% }) %>
+                                </select>
+                            </div>
+                            <div class="recepcion-field recepcion-full">
+                                <label for="obsSalida-<%= registro.idRegistro %>">Observaciones de salida (opcional)</label>
+                                <input type="text" name="observacionesSalida" id="obsSalida-<%= registro.idRegistro %>" placeholder="Observaciones">
+                            </div>
+                            <div class="recepcion-full">
+                                <button class="recepcion-btn" type="submit">Confirmar salida</button>
+                            </div>
+                        </form>
+                    </article>
+                <% }) %>
+            </div>
+        <% } %>
+
+        <hr class="recepcion-separator">
+        <h3>Movimientos de hoy</h3>
+        <% if (registrosHoy.length === 0) { %>
+            <div class="recepcion-empty">Todavía no hay entradas o salidas registradas hoy.</div>
+        <% } else { %>
+            <div class="recepcion-grid">
+                <% registrosHoy.forEach(registro => { %>
+                    <article class="recepcion-card">
+                        <h3><%= registro.nombre %> <%= registro.apellidos %></h3>
+                        <p><strong>Entrada:</strong> <%= new Date(registro.fechaHoraEntrada).toLocaleString('es-MX') %></p>
+                        <p><strong>Estado:</strong> <span class="recepcion-pill <%= registro.estado === 'Salida' ? 'recepcion-pill-ok' : '' %>"><%= registro.estado %></span></p>
+                        <% if (registro.fechaHoraSalida) { %>
+                            <p><strong>Salida:</strong> <%= new Date(registro.fechaHoraSalida).toLocaleString('es-MX') %></p>
+                            <p><strong>Recogió:</strong> <%= registro.nombreAutorizadoSalida %> <%= registro.apellidosAutorizadoSalida %></p>
+                        <% } %>
+                    </article>
+                <% }) %>
+            </div>
+        <% } %>
+    </section>
+
+    <!-- PERSONAS AUTORIZADAS -->
+    <section class="recepcion-section" id="personas-autorizadas">
+        <h2>Personas autorizadas</h2>
+        <p class="recepcion-help">Registra y consulta quién puede recoger a cada menor. La salida solo se permite con una autorización activa vinculada al menor seleccionado.</p>
+       
+<form action="/recepcion/personas-autorizadas/registrar"
+      method="POST"
+      class="recepcion-form">
+
+    <div class="recepcion-field recepcion-full">
+        <label for="autorizadoMenor">Menor</label>
+        <select name="idMenor" id="autorizadoMenor" required>
+            <option value="">Selecciona al menor</option>
+            <% menores.forEach(menor => { %>
+                <option value="<%= menor.idMenor %>">
+                    <%= menor.nombre %> <%= menor.apellidos %>
+                </option>
+            <% }) %>
+        </select>
+    </div>
+
+    <div class="recepcion-field recepcion-full">
+        <label for="tipoPersona">Tipo de persona</label>
+        <select id="tipoPersona" name="tipoPersona" required>
+            <option value="tutor">Tutor registrado</option>
+            <option value="otra">Otra persona</option>
+        </select>
+    </div>
+
+    <div class="recepcion-field recepcion-full" id="campoTutor">
+        <label for="idTutor">Seleccionar tutor</label>
+        <select name="idTutor" id="idTutor">
+            <option value="">Selecciona un tutor</option>
+            <% tutoresRelacionados.forEach(tutor => { %>
+                <option value="<%= tutor.idTutor %>">
+                    <%= tutor.nombre %> <%= tutor.apellidos %>
+                    — <%= tutor.parentesco %>
+                </option>
+            <% }) %>
+        </select>
+    </div>
+
+    <div id="camposOtraPersona" hidden>
+        <div class="recepcion-field">
+            <label>Nombre(s)</label>
+            <input name="nombre" maxlength="100">
+        </div>
+
+        <div class="recepcion-field">
+            <label>Apellidos</label>
+            <input name="apellidos" maxlength="100">
+        </div>
+
+        <div class="recepcion-field">
+            <label>Parentesco o relación</label>
+            <input name="parentesco" maxlength="50">
+        </div>
+
+        <div class="recepcion-field">
+            <label>Teléfono</label>
+            <input name="telefono" maxlength="20">
+        </div>
+
+        <div class="recepcion-field recepcion-full">
+            <label>Identificación</label>
+            <input name="identificacion" maxlength="50">
+        </div>
+    </div>
+
+    <div class="recepcion-full">
+        <button class="recepcion-btn" type="submit">
+            Autorizar persona para recoger
+        </button>
+    </div>
+</form>
+
+<script>
+const tipoPersona = document.getElementById('tipoPersona');
+const campoTutor = document.getElementById('campoTutor');
+const camposOtra = document.getElementById('camposOtraPersona');
+const idTutor = document.getElementById('idTutor');
+
+function cambiarTipoPersona() {
+    const esTutor = tipoPersona.value === 'tutor';
+
+    campoTutor.hidden = !esTutor;
+    camposOtra.hidden = esTutor;
+
+    idTutor.required = esTutor;
+
+    camposOtra.querySelectorAll('input').forEach(input => {
+        input.required = !esTutor &&
+            ['nombre', 'apellidos', 'parentesco'].includes(input.name);
+    });
+}
+
+tipoPersona.addEventListener('change', cambiarTipoPersona);
+cambiarTipoPersona();
+</script>
+
+    <!-- MATERIALES: CONSERVA LAS RUTAS EXISTENTES -->
+    <section class="recepcion-section" id="materiales">
+        <h2>Registrar entrega de materiales</h2>
+        <p class="recepcion-help">Registra los materiales que entregan los tutores para cada menor.</p>
+        <form action="/recepcion/materiales/registrar" method="POST" class="recepcion-form">
+            <div class="recepcion-field recepcion-full">
+                <label for="idMenorMaterial">Menor</label>
+                <select name="idMenor" id="idMenorMaterial" required>
+                    <option value="">Selecciona un menor</option>
+                    <% menores.forEach(menor => { %><option value="<%= menor.idMenor %>"><%= menor.nombre %> <%= menor.apellidos %></option><% }) %>
+                </select>
+            </div>
+            <div class="recepcion-field"><label for="nombreMaterial">Nombre del material</label><input type="text" name="nombreMaterial" id="nombreMaterial" maxlength="100" placeholder="Ej. Pañales, toallitas, muda de ropa" required></div>
+            <div class="recepcion-field"><label for="cantidad">Cantidad recibida</label><input type="number" name="cantidad" id="cantidad" min="1" step="1" required></div>
+            <div class="recepcion-full"><button class="recepcion-btn" type="submit">Registrar material</button></div>
+        </form>
+
+        <hr class="recepcion-separator">
+        <h3>Materiales registrados</h3>
+        <% if (materiales.length === 0) { %><div class="recepcion-empty">Aún no hay materiales registrados.</div><% } else { %>
+            <div class="recepcion-grid">
+                <% materiales.forEach(material => { %>
+                    <article class="recepcion-card">
+                        <h3><%= material.nombreMaterial %></h3>
+                        <p><strong>Menor:</strong> <%= material.nombre %> <%= material.apellidos %></p>
+                        <p><strong>Disponible:</strong> <%= material.cantidadDisponible %></p>
+                        <p><strong>Mínimo:</strong> <%= material.cantidadMinima %></p>
+                        <% if (material.cantidadDisponible <= material.cantidadMinima) { %><span class="recepcion-pill">Por agotarse</span><% } else { %><span class="recepcion-pill recepcion-pill-ok">Disponible</span><% } %>
+                    </article>
+                <% }) %>
+            </div>
+        <% } %>
+    </section>
+
+    <section class="recepcion-section" id="avisos-materiales">
+        <h2>Avisos de materiales pendientes</h2>
+        <% if (avisos.length === 0) { %><div class="recepcion-empty">No hay avisos pendientes. ¡Todo está en orden!</div><% } else { %>
+            <div class="recepcion-grid">
+                <% avisos.forEach(aviso => { %>
+                    <article class="recepcion-card">
+                        <h3><%= aviso.nombreMaterial %></h3>
+                        <p><strong>Menor:</strong> <%= aviso.nombre %> <%= aviso.apellidos %></p>
+                        <p><strong>Cantidad actual:</strong> <%= aviso.cantidadDisponible %></p>
+                        <p><strong>Fecha:</strong> <%= new Date(aviso.fechaAviso).toLocaleDateString('es-MX') %></p>
+                        <form action="/recepcion/materiales/reponer/<%= aviso.idMaterial %>" method="POST" class="recepcion-form">
+                            <div class="recepcion-field recepcion-full">
+                                <label for="cantidadAgregar-<%= aviso.idMaterial %>">Cantidad que se va a reponer</label>
+                                <input type="number" name="cantidadAgregar" id="cantidadAgregar-<%= aviso.idMaterial %>" min="1" step="1" required>
+                            </div>
+                            <div class="recepcion-full"><button class="recepcion-btn" type="submit">Registrar reposición</button></div>
+                        </form>
+                    </article>
+                <% }) %>
+            </div>
+        <% } %>
+    </section>
+
+    <form action="/logout" method="POST" class="recepcion-logout">
+        <button type="submit">Cerrar sesión</button>
+    </form>
+</main>
+</body>
+</html>
+
+
+
+

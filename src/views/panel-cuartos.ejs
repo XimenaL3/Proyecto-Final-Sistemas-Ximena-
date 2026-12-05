@@ -1,0 +1,1491 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title><%= titulo %> | Guardería Conejitos</title>
+    <link rel="stylesheet" href="/css/styles.css">
+
+    <style>
+        .cuartos-dashboard {
+            max-width: 1200px;
+            margin: 35px auto;
+            padding: 25px;
+        }
+
+        .cuartos-header {
+            background: linear-gradient(135deg, #f9e5ef, #eee8fa);
+            padding: 35px;
+            border-radius: 22px;
+            margin-bottom: 30px;
+        }
+
+        .cuartos-header h1 {
+            color: #435477;
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+
+        .cuartos-header p {
+            color: #68758e;
+        }
+
+        .responsable-info {
+            margin-top: 18px;
+            background: rgba(255,255,255,.7);
+            padding: 13px 18px;
+            border-radius: 12px;
+            display: inline-block;
+        }
+
+        .seccion-cuartos {
+            margin-bottom: 35px;
+        }
+
+        .seccion-cuartos h2 {
+            color: #435477;
+            margin-bottom: 20px;
+            font-size: 24px;
+        }
+
+        .cuartos-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+            gap: 20px;
+        }
+
+        .cuartos-card {
+            background: white;
+            border: 1px solid #eee8f1;
+            border-radius: 18px;
+            padding: 23px;
+            box-shadow: 0 4px 14px rgba(80, 80, 110, .06);
+        }
+
+        .cuartos-card h3 {
+            color: #435477;
+            margin-bottom: 14px;
+        }
+
+        .cuartos-card p {
+            color: #68758e;
+            margin: 9px 0;
+            line-height: 1.5;
+        }
+
+        .grupo-card {
+            background: #fdf2f7;
+            border-color: #f4dce8;
+        }
+
+        .grupo-numero {
+            font-size: 30px;
+            font-weight: bold;
+            color: #b76e91;
+            margin: 12px 0;
+        }
+
+        .nino-card {
+            background: #ffffff;
+            border-left: 5px solid #d9c9ec;
+        }
+
+        .nino-inicial {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: #eee8fa;
+            color: #80699f;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 20px;
+            margin-bottom: 15px;
+        }
+
+        .cuartos-modulo {
+            text-align: center;
+            transition: transform .2s;
+        }
+
+        .cuartos-modulo:hover {
+            transform: translateY(-4px);
+        }
+
+        .modulo-rosa { background: #fdf0f5; }
+        .modulo-lila { background: #f3effb; }
+        .modulo-verde { background: #eef7f0; }
+        .modulo-azul { background: #edf4fa; }
+        .modulo-amarillo { background: #fff7e9; }
+
+        .modulo-icono {
+            font-size: 32px;
+            margin-bottom: 12px;
+        }
+
+        .enlace-modulo {
+            display: block;
+            text-decoration: none;
+            color: inherit;
+            height: 100%;
+        }
+
+        .enlace-modulo:focus-visible {
+            outline: 3px solid #b58ab7;
+            outline-offset: 4px;
+            border-radius: 12px;
+        }
+
+        .estado-panel {
+            display: inline-block;
+            background: #e7f5eb;
+            color: #47835a;
+            padding: 7px 13px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        .mensaje-vacio {
+            background: #f7f4fa;
+            padding: 25px;
+            text-align: center;
+            border-radius: 15px;
+            color: #68758e;
+        }
+
+        /* APARTADOS INTERNOS */
+
+        .apartado-interno {
+            display: none;
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            margin: 25px 0 35px;
+            border: 1px solid #eee8f1;
+            box-shadow: 0 4px 14px rgba(80,80,110,.06);
+            scroll-margin-top: 20px;
+        }
+
+        .apartado-interno:target {
+            display: block;
+        }
+
+        .apartado-interno h2,
+        .apartado-interno h3 {
+            color: #435477;
+            margin-bottom: 20px;
+        }
+
+        .formulario-actividad {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 15px;
+        }
+
+        .campo {
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+        }
+
+        .campo-completo {
+            grid-column: 1 / -1;
+        }
+
+        .campo label {
+            color: #435477;
+            font-weight: bold;
+        }
+
+        .campo input,
+        .campo select,
+        .campo textarea {
+            width: 100%;
+            box-sizing: border-box;
+            padding: 11px;
+            border: 1px solid #ddd3e5;
+            border-radius: 9px;
+            font: inherit;
+            color: #435477;
+            background: white;
+        }
+
+        .campo textarea {
+            min-height: 90px;
+            resize: vertical;
+        }
+
+        .boton-guardar,
+        .boton-regresar {
+            background: #e9d5e4;
+            color: #65536f;
+            border: none;
+            border-radius: 10px;
+            padding: 12px 20px;
+            cursor: pointer;
+            font-weight: bold;
+            text-decoration: none;
+            display: inline-block;
+            width: fit-content;
+        }
+
+        .boton-guardar:hover,
+        .boton-regresar:hover {
+            background: #dfc5dc;
+        }
+
+        .actividad-item {
+            background: #fdf7fb;
+            border: 1px solid #f1e3ed;
+            border-radius: 13px;
+            padding: 20px;
+            margin-bottom: 15px;
+        }
+
+        .actividad-item h4 {
+            color: #435477;
+            font-size: 18px;
+            margin: 0 0 12px;
+        }
+
+        .actividad-item p {
+            margin: 8px 0;
+            color: #68758e;
+        }
+
+        .separador {
+            border: none;
+            border-top: 1px solid #eee8f1;
+            margin: 30px 0;
+        }
+
+        .mensaje-exito {
+            background: #e7f5eb;
+            color: #47835a;
+            padding: 13px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+
+        .material-item {
+            background: #f5f8fc;
+            border: 1px solid #e5edf5;
+            border-radius: 12px;
+            padding: 16px;
+            margin-bottom: 12px;
+        }
+
+        .material-item p {
+            margin: 6px 0;
+        }
+
+        .cuartos-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-top: 35px;
+            padding-top: 20px;
+            border-top: 1px solid #eee8f1;
+        }
+
+        .boton-salir {
+            background: #e9ddeb;
+            color: #65536f;
+            border: none;
+            padding: 12px 22px;
+            border-radius: 12px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .boton-salir:hover {
+            background: #dfcce3;
+        }
+
+
+        /* REGISTRO DEL MENÚ SEMANAL */
+        .menu-semanal-item > h3 {
+            margin-bottom: 10px;
+        }
+
+        .alimentacion-card {
+            background: #fff;
+            border: 1px solid #f1e3ed;
+            border-radius: 14px;
+            padding: 18px;
+            margin: 16px 0;
+        }
+
+        .formulario-consumo-menu {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 10px;
+            border-top: 1px solid #f1e3ed;
+            padding-top: 14px;
+            margin-top: 14px;
+        }
+
+        .nombre-menor-consumo {
+            margin: 0;
+            color: #435477;
+        }
+
+        .check-consumo {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            width: fit-content;
+            color: #65536f;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .check-consumo input {
+            width: 20px;
+            height: 20px;
+            margin: 0;
+            accent-color: #d98ab5;
+            cursor: pointer;
+        }
+
+        .etiqueta-observaciones {
+            color: #65536f;
+            font-weight: 600;
+        }
+
+        .estado-consumo {
+            display: inline-block;
+            width: fit-content;
+            padding: 5px 11px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 700;
+            background: #f1edf5;
+            color: #756783;
+        }
+
+        .estado-consumo.estado-si {
+            background: #e7f5eb;
+            color: #47835a;
+        }
+
+        .estado-consumo.estado-no {
+            background: #fff1e8;
+            color: #a66a43;
+        }
+
+        .formulario-consumo-menu textarea {
+            width: 100%;
+            min-height: 75px;
+            box-sizing: border-box;
+            padding: 12px;
+            border: 1px solid #e5d9e4;
+            border-radius: 10px;
+            font: inherit;
+            resize: vertical;
+        }
+
+        .boton-guardar-alimentacion {
+            background: #e9b9d5;
+            color: #65536f;
+            border: none;
+            border-radius: 10px;
+            padding: 12px 18px;
+            font: inherit;
+            font-weight: bold;
+            cursor: pointer;
+            width: fit-content;
+        }
+
+        .boton-guardar-alimentacion:hover {
+            background: #dfa8ca;
+        }
+
+
+        .actividad-check { display:flex; width:100%; padding:12px 0; border-bottom:1px solid #f1e3ed; }
+        .actividad-check:last-child { border-bottom:none; }
+        .actividad-check input { width:20px; height:20px; accent-color:#d98ab5; }
+
+        .aviso-lactantes {
+            margin-top: 18px;
+        }
+
+        @media (max-width: 600px) {
+            .cuartos-dashboard {
+                padding: 15px;
+                margin: 15px auto;
+            }
+
+            .cuartos-header {
+                padding: 23px;
+            }
+
+            .cuartos-header h1 {
+                font-size: 26px;
+            }
+
+            .formulario-actividad {
+                grid-template-columns: 1fr;
+            }
+
+            .campo-completo {
+                grid-column: auto;
+            }
+
+            .apartado-interno {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<main class="cuartos-dashboard">
+
+    <!-- ENCABEZADO -->
+
+    <header class="cuartos-header">
+
+        <h1>Panel de Cuartos</h1>
+
+        <p>
+            Organización y seguimiento de las actividades diarias
+            de nuestros pequeños.
+        </p>
+
+        <div class="responsable-info">
+            <strong>Responsable:</strong>
+            <%= nombreResponsable %>
+        </div>
+
+        <p>
+            <span class="estado-panel">Sesión activa</span>
+        </p>
+
+    </header>
+
+
+    <!-- GRUPOS -->
+
+    <section class="seccion-cuartos">
+
+        <h2>Mis grupos asignados</h2>
+
+        <% if (grupos.length > 0) { %>
+
+            <div class="cuartos-grid">
+
+                <% grupos.forEach(grupo => { %>
+
+                    <article class="cuartos-card grupo-card">
+
+                        <h3><%= grupo.nombreGrupo %></h3>
+
+                        <div class="grupo-numero">
+                            <%= menores.filter(m =>
+                                Number(m.idGrupo) === Number(grupo.idGrupo)
+                            ).length %>
+                        </div>
+
+                        <p>Menores inscritos</p>
+
+                        <p>
+                            <strong>Edad:</strong>
+                            <%= grupo.edadMinimaMeses %> a
+                            <%= grupo.edadMaximaMeses %> meses
+                        </p>
+
+                        <p>
+                            <strong>Capacidad:</strong>
+                            <%= grupo.capacidad %> menores
+                        </p>
+
+                    </article>
+
+                <% }) %>
+
+            </div>
+
+        <% } else { %>
+
+            <div class="mensaje-vacio">
+                No tienes grupos asignados actualmente.
+            </div>
+
+        <% } %>
+
+    </section>
+
+
+    <!-- NIÑOS -->
+
+    <section class="seccion-cuartos">
+
+        <h2>Mis niños</h2>
+
+        <% if (menores.length > 0) { %>
+
+            <div class="cuartos-grid">
+
+                <% menores.forEach(menor => { %>
+
+                    <article class="cuartos-card nino-card">
+
+                        <div class="nino-inicial">
+                            <%= menor.nombre.charAt(0).toUpperCase() %>
+                        </div>
+
+                        <h3>
+                            <%= menor.nombre %>
+                            <%= menor.apellidos %>
+                        </h3>
+
+                        <p>
+                            <strong>Grupo:</strong>
+                            <%= menor.nombreGrupo %>
+                        </p>
+
+                        <p>
+                            <strong>Fecha de nacimiento:</strong>
+                            <%= new Date(menor.fechaNacimiento)
+                                .toLocaleDateString('es-MX', {
+                                    timeZone: 'UTC'
+                                }) %>
+                        </p>
+
+                        <p>
+                            <strong>Sexo:</strong>
+                            <%= menor.sexo %>
+                        </p>
+
+                        <!-- ALERGIAS -->
+
+                        <div class="informacion-alergias">
+
+                            <h4>Alergias</h4>
+
+                            <% const alergiasMenor = alergias.filter(
+                                a => Number(a.idMenor) === Number(menor.idMenor)
+                            ); %>
+
+                            <% if (alergiasMenor.length > 0) { %>
+
+                                <% alergiasMenor.forEach(alergia => { %>
+
+                                    <p>
+                                        <strong><%= alergia.tipoAlergia %>:</strong>
+                                        <%= alergia.descripcion %>
+                                    </p>
+
+                                    <% if (alergia.reaccion) { %>
+                                        <p>
+                                            <strong>Reacción:</strong>
+                                            <%= alergia.reaccion %>
+                                        </p>
+                                    <% } %>
+
+                                    <% if (alergia.gravedad) { %>
+                                        <p>
+                                            <strong>Gravedad:</strong>
+                                            <%= alergia.gravedad %>
+                                        </p>
+                                    <% } %>
+
+                                <% }) %>
+
+                            <% } else { %>
+
+                                <p>Sin alergias registradas.</p>
+
+                            <% } %>
+
+                        </div>
+
+                        <!-- OBSERVACIONES -->
+
+                        <div class="informacion-observaciones">
+
+                            <h4>Observaciones generales</h4>
+
+                            <% if (menor.observaciones &&
+                                  menor.observaciones.trim()) { %>
+
+                                <p><%= menor.observaciones %></p>
+
+                            <% } else { %>
+
+                                <p>Sin observaciones registradas.</p>
+
+                            <% } %>
+
+                        </div>
+
+                    </article>
+
+                <% }) %>
+
+            </div>
+
+        <% } else { %>
+
+            <div class="mensaje-vacio">
+                Todavía no hay menores activos registrados
+                en tus grupos asignados.
+            </div>
+
+        <% } %>
+
+    </section>
+
+
+    <!-- GESTIÓN DIARIA -->
+
+    <section class="seccion-cuartos">
+
+        <h2>Gestión diaria</h2>
+
+        <div class="cuartos-grid">
+
+            <!-- ACTIVIDADES -->
+
+            <article class="cuartos-card cuartos-modulo modulo-rosa">
+
+                <a href="#apartado-actividades" class="enlace-modulo">
+
+                    <div class="modulo-icono">📚</div>
+
+                    <h3>Actividades</h3>
+
+                    <p>
+                        Registrar y consultar las actividades
+                        realizadas durante el día.
+                    </p>
+
+                </a>
+
+            </article>
+
+
+            <!-- ALIMENTACIÓN -->
+
+            <article class="cuartos-card cuartos-modulo modulo-verde">
+    <a href="#apartado-alimentacion" class="enlace-modulo">
+        <div class="modulo-icono">🍎</div>
+        <h3>Alimentación</h3>
+        <p>Registrar y consultar el consumo de cada menor.</p>
+    </a>
+</article>
+
+
+            <!-- INCIDENCIAS -->
+
+            <!-- TARJETA INCIDENCIAS -->
+<article class="cuartos-card cuartos-modulo modulo-amarillo">
+
+    <a href="#apartado-incidencias" class="enlace-modulo">
+
+        <div class="modulo-icono">📋</div>
+
+        <h3>Incidencias</h3>
+
+        <p>
+            Registrar y consultar situaciones
+            ocurridas durante la jornada.
+        </p>
+
+    </a>
+
+</article>
+
+
+            <!-- MATERIALES -->
+
+            <!-- TARJETA MATERIALES -->
+<article class="cuartos-card cuartos-modulo modulo-azul">
+
+    <a href="#apartado-materiales" class="enlace-modulo">
+
+        <div class="modulo-icono">🎒</div>
+
+        <h3>Materiales</h3>
+
+        <p>
+            Consultar los materiales que necesita
+            cada menor y revisar las existencias.
+        </p>
+
+    </a>
+
+</article>
+
+
+            <!-- OBSERVACIONES -->
+
+            <!-- TARJETA OBSERVACIONES -->
+<article class="cuartos-card cuartos-modulo modulo-lila">
+
+    <a href="#apartado-observaciones" class="enlace-modulo">
+
+        <div class="modulo-icono">📝</div>
+
+        <h3>Observaciones</h3>
+
+        <p>
+            Consultar información importante
+            de cada menor.
+        </p>
+
+    </a>
+
+</article>
+
+        </div>
+
+    </section>
+
+    <!-- APARTADO DE OBSERVACIONES -->
+
+<section id="apartado-observaciones" class="apartado-interno">
+
+    <h2>Observaciones de los menores</h2>
+
+    <p>
+        Información importante para dar continuidad
+        a la atención de nuestros pequeños.
+    </p>
+
+    <% if (menores.length > 0) { %>
+
+        <% menores.forEach(menor => { %>
+
+            <article class="actividad-item">
+
+                <h4>
+                    <%= menor.nombre %>
+                    <%= menor.apellidos %>
+                </h4>
+
+                <p>
+                    <strong>Grupo:</strong>
+                    <%= menor.nombreGrupo %>
+                </p>
+
+                <% if (menor.observaciones &&
+                      menor.observaciones.trim()) { %>
+
+                    <p>
+                        <strong>Observaciones:</strong>
+                        <%= menor.observaciones %>
+                    </p>
+
+                <% } else { %>
+
+                    <p>
+                        Sin observaciones generales registradas.
+                    </p>
+
+                <% } %>
+
+            </article>
+
+        <% }) %>
+
+    <% } else { %>
+
+        <div class="mensaje-vacio">
+            No hay menores asignados para consultar.
+        </div>
+
+    <% } %>
+
+    <a href="/panel/cuartos" class="boton-regresar">
+        Regresar al panel
+    </a>
+
+</section>
+
+
+    <!-- APARTADO EXCLUSIVO DE ACTIVIDADES -->
+
+    <section id="apartado-actividades" class="apartado-interno">
+        <h2>Actividades del día</h2>
+        <% if (queryActividad === 'exito') { %>
+            <div class="mensaje-exito">Las actividades del día se guardaron correctamente.</div>
+        <% } %>
+        <p>Selecciona las actividades que se realizaron. La lista y los horarios son iguales para todos los grupos.</p>
+
+        <% if (grupos.length > 0) { %>
+            <form action="/cuartos/actividades/registrar" method="POST" class="formulario-actividad">
+                <div class="campo">
+                    <label for="grupoActividades">Grupo</label>
+                    <select id="grupoActividades" name="idGrupo" required>
+                        <option value="">Selecciona un grupo</option>
+                        <% grupos.forEach(grupo => { %>
+                            <option value="<%= grupo.idGrupo %>"><%= grupo.nombreGrupo %></option>
+                        <% }) %>
+                    </select>
+                </div>
+                <div class="campo">
+                    <label for="fechaActividades">Fecha</label>
+                    <input type="date" id="fechaActividades" name="fechaActividad" required>
+                </div>
+                <div class="campo campo-completo">
+                    <h3>Lista de actividades y horarios</h3>
+                    <div class="alimentacion-card">
+                <label class="check-consumo actividad-check">
+                    <input type="checkbox" name="actividad_0" value="1">
+                    <span><strong>08:00 a 08:30</strong> — Bienvenida y juego libre</span>
+                </label>
+                <label class="check-consumo actividad-check">
+                    <input type="checkbox" name="actividad_1" value="1">
+                    <span><strong>08:30 a 09:00</strong> — Activación física</span>
+                </label>
+                <label class="check-consumo actividad-check">
+                    <input type="checkbox" name="actividad_2" value="1">
+                    <span><strong>09:00 a 09:30</strong> — Actividad de aprendizaje</span>
+                </label>
+                <label class="check-consumo actividad-check">
+                    <input type="checkbox" name="actividad_3" value="1">
+                    <span><strong>09:30 a 10:00</strong> — Música y expresión artística</span>
+                </label>
+                <label class="check-consumo actividad-check">
+                    <input type="checkbox" name="actividad_4" value="1">
+                    <span><strong>10:00 a 10:30</strong> — Juego recreativo</span>
+                </label>
+                <label class="check-consumo actividad-check">
+                    <input type="checkbox" name="actividad_5" value="1">
+                    <span><strong>10:30 a 11:00</strong> — Lectura y cuentos</span>
+                </label>
+                <label class="check-consumo actividad-check">
+                    <input type="checkbox" name="actividad_6" value="1">
+                    <span><strong>11:00 a 11:30</strong> — Actividades de motricidad</span>
+                </label>
+                <label class="check-consumo actividad-check">
+                    <input type="checkbox" name="actividad_7" value="1">
+                    <span><strong>11:30 a 12:00</strong> — Orden y preparación para la comida</span>
+                </label>
+                    </div>
+                </div>
+                <div class="campo campo-completo">
+                    <label for="observacionesActividades">Observaciones</label>
+                    <textarea id="observacionesActividades" name="observaciones" placeholder="Escribe observaciones sobre las actividades del día..."></textarea>
+                </div>
+                <div class="campo campo-completo">
+                    <button type="submit" class="boton-guardar">Guardar actividades</button>
+                </div>
+            </form>
+        <% } else { %>
+            <div class="mensaje-vacio">No tienes grupos asignados para registrar actividades.</div>
+        <% } %>
+
+        <hr class="separador">
+        <h3>Historial de actividades</h3>
+        <% if (actividades && actividades.length > 0) { %>
+            <% const gruposFechas = []; %>
+            <% actividades.forEach(actividad => {
+                const fechaTexto = new Date(actividad.fechaActividad).toLocaleDateString('es-MX', { timeZone: 'UTC' });
+                const clave = `${actividad.idGrupo}-${fechaTexto}`;
+                let bloque = gruposFechas.find(item => item.clave === clave);
+                if (!bloque) { bloque = { clave, fechaTexto, nombreGrupo: actividad.nombreGrupo, items: [] }; gruposFechas.push(bloque); }
+                bloque.items.push(actividad);
+            }); %>
+            <% gruposFechas.forEach(bloque => { %>
+                <article class="actividad-item">
+                    <h4><%= bloque.nombreGrupo %> — <%= bloque.fechaTexto %></h4>
+                    <% bloque.items.forEach(item => { %>
+                        <p><strong><%= item.horaInicio ? String(item.horaInicio).slice(0,5) : '' %><%= item.horaFin ? ' a ' + String(item.horaFin).slice(0,5) : '' %></strong> — <%= item.nombreActividad %>:
+                            <span class="estado-consumo <%= Number(item.realizada) === 1 ? 'estado-si' : 'estado-no' %>"><%= Number(item.realizada) === 1 ? 'Realizada' : 'Pendiente' %></span>
+                        </p>
+                    <% }) %>
+                    <% if (bloque.items[0].observaciones) { %>
+                        <p><strong>Observaciones:</strong> <%= bloque.items[0].observaciones %></p>
+                    <% } %>
+                </article>
+            <% }) %>
+        <% } else { %>
+            <div class="mensaje-vacio">Todavía no hay actividades registradas.</div>
+        <% } %>
+        <a href="/panel/cuartos" class="boton-regresar">Regresar al panel</a>
+    </section>
+
+  
+
+ 
+
+<section id="apartado-alimentacion" class="apartado-interno">
+
+    <h2>Registro de alimentación</h2>
+
+    <% if (queryAlimentacion === 'exito') { %>
+        <div class="mensaje-exito">
+            El registro de alimentación se guardó correctamente.
+        </div>
+    <% } %>
+
+
+<div class="alimentacion-intro">
+    <span class="alimentacion-etiqueta">MENÚ SEMANAL</span>
+    <h3>Registro de consumo de alimentos</h3>
+    <p>Marca la casilla cuando el menor haya comido.</p>
+</div>
+
+<% if (menusCuartos && menusCuartos.length > 0) { %>
+
+    <% menusCuartos.forEach((menu, indiceMenu) => { %>
+
+        <% const primeraAparicion = menusCuartos.findIndex(
+            m => Number(m.idMenu) === Number(menu.idMenu)
+        ); %>
+
+        <% if (primeraAparicion === indiceMenu) { %>
+
+            <article class="actividad-item menu-semanal-item">
+                <h3><%= menu.nombreGrupo %></h3>
+
+                <p>
+                    <strong>Semana:</strong>
+                    <%= new Date(menu.fechaInicio).toLocaleDateString('es-MX', { timeZone: 'UTC' }) %>
+                    al
+                    <%= new Date(menu.fechaFin).toLocaleDateString('es-MX', { timeZone: 'UTC' }) %>
+                </p>
+
+                <% const detallesDelMenu = menusCuartos.filter(
+                    detalle => Number(detalle.idMenu) === Number(menu.idMenu)
+                ); %>
+
+                <% detallesDelMenu.forEach(detalle => { %>
+                    <div class="alimentacion-card alimentacion-card-completo">
+                        <h4><%= detalle.diaSemana %> - <%= detalle.tipoComida %></h4>
+                        <p><strong>Alimentos programados:</strong></p>
+                        <p><%= detalle.alimentos %></p>
+
+                        <% const menoresDelGrupo = menores.filter(
+                            menor => Number(menor.idGrupo) === Number(menu.idGrupo)
+                        ); %>
+
+                        <% menoresDelGrupo.forEach(menor => { %>
+                            <% const registroGuardado = (registrosConsumoMenu || []).find(
+                                registro => Number(registro.idMenor) === Number(menor.idMenor)
+                                    && Number(registro.idDetalleMenu) === Number(detalle.idDetalleMenu)
+                            ); %>
+
+                                
+                            <form action="/cuartos/alimentacion/consumo/registrar"
+                                  method="POST"
+                                  class="formulario-consumo-menu">
+
+                                <input type="hidden" name="idMenor" value="<%= menor.idMenor %>">
+                                <input type="hidden" name="idDetalleMenu" value="<%= detalle.idDetalleMenu %>">
+
+                                <p class="nombre-menor-consumo">
+                                    <strong><%= menor.nombre %> <%= menor.apellidos %></strong>
+                                </p>
+
+                                <% if (!registroGuardado) { %>
+                                    <span class="estado-consumo">Pendiente</span>
+                                <% } else if (Number(registroGuardado.comio) === 1) { %>
+                                    <span class="estado-consumo estado-si">Sí comió</span>
+                                <% } else { %>
+                                    <span class="estado-consumo estado-no">No comió</span>
+                                <% } %>
+
+                                <label class="check-consumo">
+                                    <input type="checkbox"
+                                           name="comio"
+                                           value="1"
+                                           <%= registroGuardado && Number(registroGuardado.comio) === 1 ? 'checked' : '' %>>
+                                    <span>Sí comió</span>
+                                </label>
+
+                                <label class="etiqueta-observaciones">Observaciones (opcional)</label>
+                                <textarea name="observaciones"
+                                          placeholder="Escribe alguna observación..."><%= registroGuardado && registroGuardado.observaciones ? registroGuardado.observaciones : '' %></textarea>
+
+                                <button class="boton-guardar-alimentacion" type="submit">
+                                    Actualizar registro
+                                </button>
+                            </form>
+                        <% }) %>
+
+                        <% if (menoresDelGrupo.length === 0) { %>
+                            <p>No hay menores activos registrados en este grupo.</p>
+                        <% } %>
+                    </div>
+                <% }) %>
+            </article>
+
+        <% } %>
+
+    <% }) %>
+
+<% } else { %>
+    <div class="mensaje-vacio">
+        Todavía no hay menús semanales asignados a tus grupos.
+    </div>
+<% } %>
+
+<!-- PLANES INDIVIDUALES DE LACTANTES -->
+
+<hr class="separador">
+
+<h3>Planes individuales de alimentación - Lactantes</h3>
+
+<p>
+    Consulta las indicaciones de alimentación de cada bebé
+    y registra si recibió su alimento.
+</p>
+
+<% if (planesLactantes && planesLactantes.length > 0) { %>
+
+    <% planesLactantes.forEach(plan => { %>
+
+        <article class="actividad-item">
+
+            <h4>
+                <%= plan.nombre %> <%= plan.apellidos %>
+            </h4>
+
+            <p>
+                <strong>Grupo:</strong>
+                <%= plan.nombreGrupo %>
+            </p>
+
+            <p>
+                <strong>Tipo de alimentación:</strong>
+                <%= plan.tipoAlimentacion %>
+            </p>
+
+            <p>
+                <strong>Alimentación indicada:</strong>
+                <%= plan.descripcion %>
+            </p>
+
+            <% if (plan.indicaciones) { %>
+                <p>
+                    <strong>Indicaciones especiales:</strong>
+                    <%= plan.indicaciones %>
+                </p>
+            <% } %>
+
+            <hr class="separador">
+
+            <h4>Registrar alimentación del bebé</h4>
+
+            <form
+                action="/cuartos/alimentacion-lactantes/registrar"
+                method="POST"
+                class="formulario-actividad"
+            >
+
+                <input
+                    type="hidden"
+                    name="idPlan"
+                    value="<%= plan.idPlan %>"
+                >
+
+                <input
+                    type="hidden"
+                    name="idMenor"
+                    value="<%= plan.idMenor %>"
+                >
+
+                <div class="campo campo-completo">
+                    <label class="check-consumo">
+                        <input
+                            type="checkbox"
+                            name="recibioAlimento"
+                            value="1"
+                        >
+                        <span>Se tomó todo su alimento</span>
+                    </label>
+                    <small>Marca la casilla únicamente si terminó toda su alimentación. Si dejó una parte o no quiso comer, deja la casilla sin marcar y descríbelo en observaciones.</small>
+                </div>
+
+                <div class="campo campo-completo">
+                    <label>Observaciones (opcional)</label>
+
+                    <textarea
+                        name="observaciones"
+                        placeholder="Ej. Tomó la mitad de la fórmula, dejó 4 onzas o rechazó el alimento..."
+                    ></textarea>
+                </div>
+
+                <div class="campo campo-completo">
+                    <button type="submit" class="boton-guardar">
+                        Guardar registro
+                    </button>
+                </div>
+
+            </form>
+
+        </article>
+
+    <% }) %>
+
+<% } else { %>
+
+    <div class="mensaje-vacio">
+        No hay planes individuales activos de lactantes
+        en tus grupos asignados.
+    </div>
+
+<% } %>
+
+<hr class="separador">
+
+
+    <hr class="separador">
+
+    <h3>Historial de alimentación de lactantes</h3>
+
+    <% if (typeof registrosAlimentacionLactantes !== 'undefined' &&
+           registrosAlimentacionLactantes.length > 0) { %>
+
+        <% registrosAlimentacionLactantes.forEach(registro => { %>
+            <article class="actividad-item">
+                <h4>
+                    <%= registro.nombre %> <%= registro.apellidos %>
+                </h4>
+
+                <p>
+                    <strong>Fecha:</strong>
+                    <%= new Date(registro.fechaRegistro).toLocaleString('es-MX') %>
+                </p>
+
+                <p>
+                    <strong>Resultado:</strong>
+                    <%= Number(registro.recibioAlimento) === 1
+                        ? 'Sí recibió su alimento'
+                        : 'No recibió su alimento' %>
+                </p>
+
+                <% if (registro.cantidadRecibida) { %>
+                    <p>
+                        <strong>Cantidad recibida:</strong>
+                        <%= registro.cantidadRecibida %>
+                    </p>
+                <% } %>
+
+                <% if (registro.observaciones) { %>
+                    <p>
+                        <strong>Observaciones:</strong>
+                        <%= registro.observaciones %>
+                    </p>
+                <% } %>
+
+                <p>
+                    <strong>Registró:</strong>
+                    <%= registro.nombreCompleto %>
+                </p>
+            </article>
+        <% }) %>
+
+    <% } else { %>
+        <div class="mensaje-vacio">
+            Todavía no hay registros de alimentación de lactantes.
+        </div>
+    <% } %>
+
+<div class="mensaje-vacio aviso-lactantes">
+    La alimentación de los lactantes se consulta mediante su plan individual autorizado.
+</div>
+
+
+    <hr class="separador">
+
+    <h3>Historial de alimentación</h3>
+
+    <% if (registrosAlimentacion.length > 0) { %>
+
+        <% registrosAlimentacion.forEach(registro => { %>
+            <article class="actividad-item">
+
+                <h4>
+                    <%= registro.nombre %> <%= registro.apellidos %>
+                </h4>
+
+                <p><strong>Grupo:</strong> <%= registro.nombreGrupo %></p>
+                <p><strong>Comida:</strong> <%= registro.tipoComida %></p>
+                <p><strong>Alimentos:</strong> <%= registro.alimentos %></p>
+                <p><strong>Consumo:</strong> <%= registro.cantidadConsumida %></p>
+
+                <p>
+                    <strong>Fecha:</strong>
+                    <%= new Date(registro.fechaHora).toLocaleString('es-MX') %>
+                </p>
+
+                <% if (registro.observaciones) { %>
+                    <p><strong>Observaciones:</strong> <%= registro.observaciones %></p>
+                <% } %>
+
+            </article>
+        <% }) %>
+
+    <% } else { %>
+        <div class="mensaje-vacio">
+            Todavía no hay registros de alimentación.
+        </div>
+    <% } %>
+
+    <a href="/panel/cuartos" class="boton-regresar">
+        Regresar al panel
+    </a>
+
+</section>
+
+
+
+<section id="apartado-incidencias" class="apartado-interno">
+
+    <h2>Registro de incidencias</h2>
+
+    <% if (queryIncidencia === 'exito') { %>
+        <div class="mensaje-exito">
+            La incidencia se registró correctamente.
+        </div>
+    <% } %>
+
+    <form action="/cuartos/incidencias/registrar"
+          method="POST"
+          class="formulario-actividad">
+
+        <div class="campo campo-completo">
+            <label>Menor</label>
+            <select name="idMenor" required>
+                <option value="">Selecciona un menor</option>
+                <% menores.forEach(menor => { %>
+                    <option value="<%= menor.idMenor %>">
+                        <%= menor.nombre %> <%= menor.apellidos %>
+                    </option>
+                <% }) %>
+            </select>
+        </div>
+
+        <div class="campo campo-completo">
+            <label>Tipo de incidencia</label>
+            <input
+                type="text"
+                name="tipo"
+                placeholder="Ej. Caída, golpe, comportamiento..."
+                maxlength="100"
+                required
+            >
+        </div>
+
+        <div class="campo campo-completo">
+            <label>Descripción de lo ocurrido</label>
+            <textarea name="descripcion" required></textarea>
+        </div>
+
+        <div class="campo campo-completo">
+            <label>Acciones tomadas</label>
+            <textarea name="accionesTomadas"></textarea>
+        </div>
+
+        <div class="campo campo-completo">
+            <label>Seguimiento</label>
+            <textarea name="seguimiento"></textarea>
+        </div>
+
+        <div class="campo">
+            <label>Estado</label>
+            <select name="estado" required>
+                <option value="Abierta">Abierta</option>
+                <option value="En seguimiento">En seguimiento</option>
+                <option value="Cerrada">Cerrada</option>
+            </select>
+        </div>
+
+        <div class="campo campo-completo">
+            <button class="boton-guardar" type="submit">
+                Guardar incidencia
+            </button>
+        </div>
+
+    </form>
+
+    <hr class="separador">
+
+    <h3>Historial de incidencias</h3>
+
+    <% if (incidencias.length > 0) { %>
+
+        <% incidencias.forEach(incidencia => { %>
+            <article class="actividad-item">
+
+                <h4><%= incidencia.tipo %></h4>
+
+                <p>
+                    <strong>Menor:</strong>
+                    <%= incidencia.nombre %> <%= incidencia.apellidos %>
+                </p>
+
+                <p><strong>Grupo:</strong> <%= incidencia.nombreGrupo %></p>
+
+                <p><strong>Descripción:</strong> <%= incidencia.descripcion %></p>
+
+                <% if (incidencia.accionesTomadas) { %>
+                    <p><strong>Acciones:</strong> <%= incidencia.accionesTomadas %></p>
+                <% } %>
+
+                <% if (incidencia.seguimiento) { %>
+                    <p><strong>Seguimiento:</strong> <%= incidencia.seguimiento %></p>
+                <% } %>
+
+                <p><strong>Estado:</strong> <%= incidencia.estado %></p>
+
+                <p>
+                    <strong>Fecha:</strong>
+                    <%= new Date(incidencia.fechaHora).toLocaleString('es-MX') %>
+                </p>
+
+            </article>
+        <% }) %>
+
+    <% } else { %>
+        <div class="mensaje-vacio">
+            Todavía no hay incidencias registradas.
+        </div>
+    <% } %>
+
+    <a href="/panel/cuartos" class="boton-regresar">
+        Regresar al panel
+    </a>
+
+</section>
+
+    <!-- APARTADO DE MATERIALES -->
+
+    <section id="apartado-materiales" class="apartado-interno">
+
+        <h2>Materiales de los menores</h2>
+
+        <% if (queryMaterial === 'consumido') { %>
+
+    <div class="mensaje-exito">
+        El consumo se registró y las existencias se actualizaron correctamente.
+    </div>
+
+<% } %>
+
+        <p>
+            Consulta las existencias registradas por recepción.
+            Si algún material necesita reposición, comunícalo al área
+            correspondiente.
+        </p>
+
+        <% if (materiales && materiales.length > 0) { %>
+
+            <% materiales.forEach(material => { %>
+
+                <article class="material-item">
+
+                    <h3><%= material.nombreMaterial %></h3>
+
+                    <p>
+                        <strong>Menor:</strong>
+                        <%= material.nombre %>
+                        <%= material.apellidos %>
+                    </p>
+
+                    <p>
+                        <strong>Cantidad disponible:</strong>
+                        <%= material.cantidadDisponible %>
+                    </p>
+
+                    <p>
+                        <strong>Cantidad mínima:</strong>
+                        <%= material.cantidadMinima %>
+                    </p>
+
+                    <% if (Number(material.cantidadDisponible) <=
+                          Number(material.cantidadMinima)) { %>
+
+                        <p>
+                            <strong>Estado:</strong>
+                            Requiere reposición.
+                        </p>
+
+                    <% } else { %>
+
+                        <p>
+                            <strong>Estado:</strong>
+                            Disponible.
+                        </p>
+
+                    <% } %>
+
+                    <% if (material.observaciones) { %>
+                        <p>
+                            <strong>Observaciones:</strong>
+                            <%= material.observaciones %>
+                        </p>
+                    <% } %>
+                    <!-- REGISTRAR CONSUMO -->
+
+
+<form
+    action="/cuartos/materiales/consumir/<%= material.idMaterial %>"
+    method="POST"
+    class="formulario-consumo"
+>
+    <input
+        type="hidden"
+        name="cantidadUsada"
+        value="1"
+    >
+
+    <button
+        type="submit"
+        class="boton-guardar"
+        <%= Number(material.cantidadDisponible) <= 0 ? 'disabled' : '' %>
+    >
+        Descontar 1 unidad
+    </button>
+</form>
+
+
+                </article>
+
+            <% }) %>
+
+        <% } else { %>
+
+            <div class="mensaje-vacio">
+                No hay materiales registrados para tus menores.
+            </div>
+
+        <% } %>
+
+        <a href="/panel/cuartos" class="boton-regresar">
+            Regresar al panel
+        </a>
+
+    </section>
+
+
+    <!-- CERRAR SESIÓN -->
+
+    <footer class="cuartos-footer">
+
+        <p>Guardería Conejitos</p>
+
+        <form action="/logout" method="POST">
+            <button type="submit" class="boton-salir">
+                Cerrar sesión
+            </button>
+        </form>
+
+    </footer>
+
+</main>
+
+</body>
+</html>
